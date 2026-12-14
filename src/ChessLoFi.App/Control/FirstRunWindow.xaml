@@ -1,0 +1,29 @@
+<Window x:Class="ChessLoFi.App.Control.FirstRunWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Welcome to Lofi Chess Café"
+        Icon="/Branding/lofi-chess-cafe-logo-98.png"
+        Width="620" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+    <StackPanel Margin="24">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+            <Image Source="/Branding/lofi-chess-cafe-logo-98.png" Width="64" Height="64" Margin="0,0,16,0" />
+            <TextBlock Text="Lofi Chess Café" FontSize="26" FontWeight="SemiBold"
+                       Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,12"
+                   Text="Choose a library folder. It holds the game and music database, settings, inbox folders for new music, images and games, saved sessions, exports and logs. You can pick a different drive if your Documents folder is short on space." />
+
+        <DockPanel Margin="0,0,0,20">
+            <Button DockPanel.Dock="Right" Content="Browse…" Margin="8,0,0,0" Click="Browse_Click" />
+            <TextBox x:Name="FolderBox" VerticalContentAlignment="Center" Padding="4" />
+        </DockPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" IsCancel="True" />
+            <Button Content="Use this folder" IsDefault="True" Margin="0" Click="UseFolder_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>
