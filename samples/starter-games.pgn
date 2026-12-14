@@ -1,0 +1,752 @@
+; Lofi Chess Café starter pack: 50 famous games, moves only.
+; Game moves are facts and not copyrighted. Headers and descriptions written for this project.
+; Every game was replayed move by move to check it is legal.
+
+[Event "Paris"]
+[Site "Paris FRA"]
+[Date "1750.??.??"]
+[Round "?"]
+[White "Legall de Kermeur, Francois Antoine"]
+[Black "Saint Brie"]
+[Result "1-0"]
+[Description "Legall's Mate: the queen is given up and three minor pieces finish the job."]
+
+1. e4 e5 2. Bc4 d6 3. Nf3 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# 1-0
+
+[Event "La Bourdonnais - McDonnell match"]
+[Site "London ENG"]
+[Date "1834.??.??"]
+[Round "?"]
+[White "La Bourdonnais, Louis-Charles Mahe de"]
+[Black "McDonnell, Alexander"]
+[Result "0-1"]
+[Description "From the first great match. Black's pawn wave rolls all the way to the second rank."]
+
+1. d4 d5 2. c4 dxc4 3. e4 e5 4. d5 f5 5. Nc3 Nf6 6. Bxc4 Bc5 7. Nf3 Qe7 8. Bg5
+Bxf2+ 9. Kf1 Bb6 10. Qe2 f4 11. Rd1 Bg4 12. d6 cxd6 13. Nd5 Nxd5 14. Bxe7 Ne3+
+15. Ke1 Kxe7 16. Qd3 Rd8 17. Rd2 Nc6 18. b3 Ba5 19. a3 Rac8 20. Rg1 b5
+21. Bxb5 Bxf3 22. gxf3 Nd4 23. Bc4 Nxf3+ 24. Kf2 Nxd2 25. Rxg7+ Kf6 26. Rf7+
+Kg6 27. Rb7 Ndxc4 28. bxc4 Rxc4 29. Qb1 Bb6 30. Kf3 Rc3 31. Qa2 Nc4+ 32. Kg4
+Rg8 33. Rxb6 axb6 34. Kh4 Kf6 35. Qe2 Rg6 36. Qh5 Ne3 37. Qxh7 Ng2+ 38. Kh5
+Rh3# 0-1
+
+[Event "London"]
+[Site "London ENG"]
+[Date "1851.06.21"]
+[Round "?"]
+[White "Anderssen, Adolf"]
+[Black "Kieseritzky, Lionel"]
+[Result "1-0"]
+[Description "The Immortal Game. White gives up both rooks and the queen, then mates with minor pieces."]
+
+1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5
+8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 Ng8
+15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2 18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6
+21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7# 1-0
+
+[Event "Berlin"]
+[Site "Berlin GER"]
+[Date "1852.??.??"]
+[Round "?"]
+[White "Anderssen, Adolf"]
+[Black "Dufresne, Jean"]
+[Result "1-0"]
+[Description "The Evergreen Game. A quiet-looking rook move starts one of the most famous combinations."]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3
+8. Qb3 Qf6 9. e5 Qg6 10. Re1 Nge7 11. Ba3 b5 12. Qxb5 Rb8 13. Qa4 Bb6 14. Nbd2
+Bb7 15. Ne4 Qf5 16. Bxd3 Qh5 17. Nf6+ gxf6 18. exf6 Rg8 19. Rad1 Qxf3
+20. Rxe7+ Nxe7 21. Qxd7+ Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8 24. Bxe7# 1-0
+
+[Event "New York"]
+[Site "New York USA"]
+[Date "1857.??.??"]
+[Round "?"]
+[White "Schulten, John"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Description "Morphy hunts the white king across the board."]
+
+1. e4 e5 2. f4 d5 3. exd5 e4 4. Nc3 Nf6 5. d3 Bb4 6. Bd2 e3 7. Bxe3 O-O 8. Bd2
+Bxc3 9. bxc3 Re8+ 10. Be2 Bg4 11. c4 c6 12. dxc6 Nxc6 13. Kf1 Rxe2 14. Nxe2
+Nd4 15. Qb1 Bxe2+ 16. Kf2 Ng4+ 17. Kg1 Nf3+ 18. gxf3 Qd4+ 19. Kg2 Qf2+ 20. Kh3
+Qxf3+ 21. Kh4 Nh6 22. Qg1 Nf5+ 23. Kg5 Qh5# 0-1
+
+[Event "First American Chess Congress"]
+[Site "New York USA"]
+[Date "1857.11.08"]
+[Round "?"]
+[White "Paulsen, Louis"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Description "Morphy's famous queen sacrifice on f3."]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Bc5 5. O-O O-O 6. Nxe5 Re8 7. Nxc6 dxc6
+8. Bc4 b5 9. Be2 Nxe4 10. Nxe4 Rxe4 11. Bf3 Re6 12. c3 Qd3 13. b4 Bb6 14. a4
+bxa4 15. Qxa4 Bd7 16. Ra2 Rae8 17. Qa6 Qxf3 18. gxf3 Rg6+ 19. Kh1 Bh3 20. Rd1
+Bg2+ 21. Kg1 Bxf3+ 22. Kf1 Bg2+ 23. Kg1 Bh3+ 24. Kh1 Bxf2 25. Qf1 Bxf1
+26. Rxf1 Re2 27. Ra1 Rh6 28. d4 Be3 0-1
+
+[Event "New York"]
+[Site "New York USA"]
+[Date "1857.??.??"]
+[Round "?"]
+[White "Marache, Napoleon"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Description "An Evans Gambit, played the way Morphy liked it: fast and open."]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. e5 d5
+8. exd6 Qxd6 9. O-O Nge7 10. Ng5 O-O 11. Bd3 Bf5 12. Bxf5 Nxf5 13. Ba3 Qg6
+14. Bxf8 Qxg5 15. Ba3 dxc3 16. Bc1 Qg6 17. Bf4 Rd8 18. Qc2 Ncd4 19. Qe4 Ng3 0-1
+
+[Event "Paris Opera"]
+[Site "Paris FRA"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Duke Karl of Brunswick and Count Isouard"]
+[Result "1-0"]
+[Description "The Opera Game, played in a box at the Paris opera. A textbook lesson in development."]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7
+8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7
+14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0
+
+[Event "London"]
+[Site "London ENG"]
+[Date "1862.??.??"]
+[Round "?"]
+[White "Steinitz, Wilhelm"]
+[Black "Mongredien, Augustus"]
+[Result "1-0"]
+[Description "The young Steinitz attacking with romantic flair."]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd8 4. d4 e6 5. Nf3 Nf6 6. Bd3 Be7 7. O-O O-O
+8. Be3 b6 9. Ne5 Bb7 10. f4 Nbd7 11. Qe2 Nd5 12. Nxd5 exd5 13. Rf3 f5 14. Rh3
+g6 15. g4 fxg4 16. Rxh7 Nxe5 17. fxe5 Kxh7 18. Qxg4 Rg8 19. Qh5+ Kg7 20. Qh6+
+Kf7 21. Qh7+ Ke6 22. Qh3+ Kf7 23. Rf1+ Ke8 24. Qe6 Rg7 25. Bg5 Qd7 26. Bxg6+
+Rxg6 27. Qxg6+ Kd8 28. Rf8+ Qe8 29. Qxe8# 1-0
+
+[Event "Steinitz - Anderssen match"]
+[Site "London ENG"]
+[Date "1866.??.??"]
+[Round "?"]
+[White "Steinitz, Wilhelm"]
+[Black "Anderssen, Adolf"]
+[Result "0-1"]
+[Description "A King's Gambit from the match that made Steinitz the world's best player."]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Bc4 g4 5. Ne5 Qh4+ 6. Kf1 Nh6 7. d4 d6 8. Nd3
+f3 9. g3 Qe7 10. Nc3 Be6 11. d5 Bd7 12. e5 dxe5 13. Nxe5 Qxe5 14. Bf4 Qg7
+15. Nb5 Bd6 16. Qe1+ Kd8 17. Bxd6 cxd6 18. Qb4 Nf5 19. Bd3 Na6 20. Qa3 Nc5
+21. Bxf5 Qh6 22. Bd3 Re8 23. h4 Qd2 24. Rg1 Re2 0-1
+
+[Event "Vienna"]
+[Site "Vienna AUT"]
+[Date "1873.??.??"]
+[Round "?"]
+[White "Rosenthal, Samuel"]
+[Black "Steinitz, Wilhelm"]
+[Result "0-1"]
+[Description "Steinitz grinding out a win in his own positional style."]
+
+1. e4 e5 2. Nc3 Nc6 3. Nf3 g6 4. d4 exd4 5. Nxd4 Bg7 6. Be3 Nge7 7. Bc4 d6
+8. O-O O-O 9. f4 Na5 10. Bd3 d5 11. exd5 Nxd5 12. Nxd5 Qxd5 13. c3 Rd8 14. Qc2
+Nc4 15. Bxc4 Qxc4 16. Qf2 c5 17. Nf3 b6 18. Ne5 Qe6 19. Qf3 Ba6 20. Rfe1 f6
+21. Ng4 h5 22. Nf2 Qf7 23. f5 g5 24. Rad1 Bb7 25. Qg3 Rd5 26. Rxd5 Qxd5
+27. Rd1 Qxf5 28. Qc7 Bd5 29. b3 Re8 30. c4 Bf7 31. Bc1 Re2 32. Rf1 Qc2 33. Qg3
+Qxa2 34. Qb8+ Kh7 35. Qg3 Bg6 36. h4 g4 37. Nd3 Qxb3 38. Qc7 Qxd3 0-1
+
+[Event "Amsterdam"]
+[Site "Amsterdam NED"]
+[Date "1889.??.??"]
+[Round "?"]
+[White "Lasker, Emanuel"]
+[Black "Bauer, Johann Hermann"]
+[Result "1-0"]
+[Description "The first famous double bishop sacrifice."]
+
+1. f4 d5 2. e3 Nf6 3. b3 e6 4. Bb2 Be7 5. Bd3 b6 6. Nc3 Bb7 7. Nf3 Nbd7 8. O-O
+O-O 9. Ne2 c5 10. Ng3 Qc7 11. Ne5 Nxe5 12. Bxe5 Qc6 13. Qe2 a6 14. Nh5 Nxh5
+15. Bxh7+ Kxh7 16. Qxh5+ Kg8 17. Bxg7 Kxg7 18. Qg4+ Kh7 19. Rf3 e5 20. Rh3+
+Qh6 21. Rxh6+ Kxh6 22. Qd7 Bf6 23. Qxb7 Kg7 24. Rf1 Rab8 25. Qd7 Rfd8 26. Qg4+
+Kf8 27. fxe5 Bg7 28. e6 Rb7 29. Qg6 f6 30. Rxf6+ Bxf6 31. Qxf6+ Ke8 32. Qh8+
+Ke7 33. Qg7+ Kxe6 34. Qxb7 Rd6 35. Qxa6 d4 36. exd4 cxd4 37. h4 d3 38. Qxd3 1-0
+
+[Event "World Championship"]
+[Site "Havana CUB"]
+[Date "1892.??.??"]
+[Round "?"]
+[White "Steinitz, Wilhelm"]
+[Black "Chigorin, Mikhail"]
+[Result "1-0"]
+[Description "A World Championship game between two of the 19th century's giants."]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d3 d6 5. c3 g6 6. Nbd2 Bg7 7. Nf1 O-O 8. Ba4
+Nd7 9. Ne3 Nc5 10. Bc2 Ne6 11. h4 Ne7 12. h5 d5 13. hxg6 fxg6 14. exd5 Nxd5
+15. Nxd5 Qxd5 16. Bb3 Qc6 17. Qe2 Bd7 18. Be3 Kh8 19. O-O-O Rae8 20. Qf1 a5
+21. d4 exd4 22. Nxd4 Bxd4 23. Rxd4 Nxd4 24. Rxh7+ Kxh7 25. Qh1+ Kg7 26. Bh6+
+Kf6 27. Qh4+ Ke5 28. Qxd4+ 1-0
+
+[Event "Leipzig"]
+[Site "Leipzig GER"]
+[Date "1894.??.??"]
+[Round "?"]
+[White "Tarrasch, Siegbert"]
+[Black "Schlechter, Carl"]
+[Result "1-0"]
+[Description "Tarrasch shows how to squeeze an opponent who has less space."]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4 Bd7 5. Nc3 Nf6 6. O-O Be7 7. Re1 Nxd4
+8. Nxd4 exd4 9. Bxd7+ Qxd7 10. Qxd4 O-O 11. b3 Rfe8 12. Bb2 Bf8 13. Rad1 Qc6
+14. Rd3 Re6 15. Rde3 Rae8 16. h3 Qb6 17. Qd3 c6 18. Na4 Qc7 19. c4 Nd7 20. Kh1
+f6 21. Qc2 Ne5 22. Nc3 Nf7 23. g4 Qa5 24. Rd1 Qb6 25. h4 Ne5 26. Rg3 Nf7
+27. f3 Nh8 28. Ne2 Qc7 29. Rdg1 Qf7 30. Nd4 R6e7 31. g5 fxg5 32. Rxg5 g6
+33. Nf5 Re5 34. f4 Rxf5 35. exf5 Bg7 36. fxg6 1-0
+
+[Event "Hastings"]
+[Site "Hastings ENG"]
+[Date "1895.08.17"]
+[Round "?"]
+[White "Steinitz, Wilhelm"]
+[Black "von Bardeleben, Curt"]
+[Result "1-0"]
+[Description "Steinitz's brilliancy prize game. Von Bardeleben walked out rather than be mated."]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 d5
+8. exd5 Nxd5 9. O-O Be6 10. Bg5 Be7 11. Bxd5 Bxd5 12. Nxd5 Qxd5 13. Bxe7 Nxe7
+14. Re1 f6 15. Qe2 Qd7 16. Rac1 c6 17. d5 cxd5 18. Nd4 Kf7 19. Ne6 Rhc8
+20. Qg4 g6 21. Ng5+ Ke8 22. Rxe7+ Kf8 23. Rf7+ Kg8 24. Rg7+ Kh8 25. Rxh7+ 1-0
+
+[Event "Paris"]
+[Site "Paris FRA"]
+[Date "1900.??.??"]
+[Round "?"]
+[White "Pillsbury, Harry Nelson"]
+[Black "Marco, Georg"]
+[Result "1-0"]
+[Description "Pillsbury's attack in the Queen's Gambit."]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 b6 7. Bd3 Bb7 8. cxd5
+exd5 9. Ne5 Nbd7 10. f4 c5 11. O-O c4 12. Bc2 a6 13. Qf3 b5 14. Qh3 g6 15. f5
+b4 16. fxg6 hxg6 17. Qh4 bxc3 18. Nxd7 Qxd7 19. Rxf6 a5 20. Raf1 Ra6 21. Bxg6
+fxg6 22. Rxf8+ Bxf8 23. Rxf8+ Kxf8 24. Qh8+ Kf7 25. Qh7+ 1-0
+
+[Event "Nuremberg"]
+[Site "Nuremberg GER"]
+[Date "1906.??.??"]
+[Round "?"]
+[White "Schlechter, Carl"]
+[Black "Przepiorka, Dawid"]
+[Result "1-0"]
+[Description "A crisp attack ending in mate."]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Nbd7 5. Bg5 Be7 6. e3 b6 7. cxd5 Nxd5
+8. Nxd5 exd5 9. Bf4 O-O 10. Bd3 c5 11. O-O Bb7 12. Rc1 Re8 13. Ne5 Nxe5
+14. Bxe5 cxd4 15. Rc7 Bc8 16. Qh5 g6 17. Bxg6 fxg6 18. Qh6 Bf6 19. Qxh7+ Kf8
+20. Qf7# 1-0
+
+[Event "Lodz"]
+[Site "Lodz POL"]
+[Date "1907.??.??"]
+[Round "?"]
+[White "Rotlewi, Georg"]
+[Black "Rubinstein, Akiba"]
+[Result "0-1"]
+[Description "Rubinstein's Immortal. Every black piece joins the final attack."]
+
+1. d4 d5 2. Nf3 e6 3. e3 c5 4. c4 Nc6 5. Nc3 Nf6 6. dxc5 Bxc5 7. a3 a6 8. b4
+Bd6 9. Bb2 O-O 10. Qd2 Qe7 11. Bd3 dxc4 12. Bxc4 b5 13. Bd3 Rd8 14. Qe2 Bb7
+15. O-O Ne5 16. Nxe5 Bxe5 17. f4 Bc7 18. e4 Rac8 19. e5 Bb6+ 20. Kh1 Ng4
+21. Be4 Qh4 22. g3 Rxc3 23. gxh4 Rd2 24. Qxd2 Bxe4+ 25. Qg2 Rh3 0-1
+
+[Event "World Championship"]
+[Site "New York USA"]
+[Date "1907.??.??"]
+[Round "?"]
+[White "Marshall, Frank"]
+[Black "Lasker, Emanuel"]
+[Result "0-1"]
+[Description "Game one of Lasker's title defense against Marshall."]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d4 exd4 5. O-O Be7 6. e5 Ne4 7. Nxd4 O-O
+8. Nf5 d5 9. Bxc6 bxc6 10. Nxe7+ Qxe7 11. Re1 Qh4 12. Be3 f6 13. f3 fxe5
+14. fxe4 d4 15. g3 Qf6 16. Bxd4 exd4 17. Rf1 Qxf1+ 18. Qxf1 Rxf1+ 19. Kxf1 Rb8
+20. b3 Rb5 21. c4 Rh5 22. Kg1 c5 23. Nd2 Kf7 24. Rf1+ Ke7 25. a3 Rh6 26. h4
+Ra6 27. Ra1 Bg4 28. Kf2 Ke6 29. a4 Ke5 30. Kg2 Rf6 31. Re1 d3 32. Rf1 Kd4
+33. Rxf6 gxf6 34. Kf2 c6 35. a5 a6 36. Nf1 Kxe4 37. Ke1 Be2 38. Nd2+ Ke3
+39. Nb1 f5 40. Nd2 h5 41. Nb1 Kf3 42. Nc3 Kxg3 43. Na4 f4 44. Nxc5 f3 45. Ne4+
+Kf4 46. Nd6 c5 47. b4 cxb4 48. c5 b3 49. Nc4 Kg3 50. Ne3 b2 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "1908.??.??"]
+[Round "?"]
+[White "Spielmann, Rudolf"]
+[Black "Johner, Hans"]
+[Result "0-1"]
+[Description "Black turns the tables on the great attacker Spielmann."]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Nc6 4. Nc3 Bc5 5. f4 d6 6. f5 Nd4 7. Bg5 c6 8. a3 b5
+9. Ba2 Qb6 10. Nf3 a5 11. Rf1 a4 12. Nxd4 Bxd4 13. Bxf6 gxf6 14. Qh5 Rf8
+15. Nd1 b4 16. Rc1 bxa3 17. bxa3 Qc5 18. c3 Qxa3 19. Rc2 Bb6 20. Qxh7 Qc5
+21. Qg7 Ba6 22. Rf3 Bd8 23. h4 d5 24. h5 dxe4 25. dxe4 Qg1+ 26. Kd2 Be7
+27. Rc1 Rd8+ 28. Kc2 Qe1 29. Rf2 Ba3 30. Qg4 Bd3# 0-1
+
+[Event "Vienna"]
+[Site "Vienna AUT"]
+[Date "1910.??.??"]
+[Round "?"]
+[White "Reti, Richard"]
+[Black "Tartakower, Savielly"]
+[Result "1-0"]
+[Description "A queen sacrifice and a mate in eleven moves."]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Qd3 e5 6. dxe5 Qa5+ 7. Bd2 Qxe5
+8. O-O-O Nxe4 9. Qd8+ Kxd8 10. Bg5+ Kc7 11. Bd8# 1-0
+
+[Event "London"]
+[Site "London ENG"]
+[Date "1912.10.29"]
+[Round "?"]
+[White "Lasker, Edward"]
+[Black "Thomas, George Alan"]
+[Result "1-0"]
+[Description "The king hunt: Black's king is chased from g8 all the way to g1."]
+
+1. d4 e6 2. Nf3 f5 3. Nc3 Nf6 4. Bg5 Be7 5. Bxf6 Bxf6 6. e4 fxe4 7. Nxe4 b6
+8. Ne5 O-O 9. Bd3 Bb7 10. Qh5 Qe7 11. Qxh7+ Kxh7 12. Nxf6+ Kh6 13. Neg4+ Kg5
+14. h4+ Kf4 15. g3+ Kf3 16. Be2+ Kg2 17. Rh2+ Kg1 18. Kd2# 1-0
+
+[Event "Breslau"]
+[Site "Breslau GER"]
+[Date "1912.??.??"]
+[Round "?"]
+[White "Levitsky, Stepan"]
+[Black "Marshall, Frank"]
+[Result "0-1"]
+[Description "The game where the audience showered the board with gold coins after Marshall's queen move."]
+
+1. d4 e6 2. e4 d5 3. Nc3 c5 4. Nf3 Nc6 5. exd5 exd5 6. Be2 Nf6 7. O-O Be7
+8. Bg5 O-O 9. dxc5 Be6 10. Nd4 Bxc5 11. Nxe6 fxe6 12. Bg4 Qd6 13. Bh3 Rae8
+14. Qd2 Bb4 15. Bxf6 Rxf6 16. Rad1 Qc5 17. Qe2 Bxc3 18. bxc3 Qxc3 19. Rxd5 Nd4
+20. Qh5 Ref8 21. Re5 Rh6 22. Qg5 Rxh3 23. Rc5 Qg3 0-1
+
+[Event "New York"]
+[Site "New York USA"]
+[Date "1918.??.??"]
+[Round "?"]
+[White "Capablanca, Jose Raul"]
+[Black "Marshall, Frank"]
+[Result "1-0"]
+[Description "The debut of the Marshall Attack, and Capablanca's calm defense."]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3
+d5 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 Nf6 12. Re1 Bd6 13. h3 Ng4 14. Qf3 Qh4
+15. d4 Nxf2 16. Re2 Bg4 17. hxg4 Bh2+ 18. Kf1 Bg3 19. Rxf2 Qh1+ 20. Ke2 Bxf2
+21. Bd2 Bh4 22. Qh3 Rae8+ 23. Kd3 Qf1+ 24. Kc2 Bf2 25. Qf3 Qg1 26. Bd5 c5
+27. dxc5 Bxc5 28. b4 Bd6 29. a4 a5 30. axb5 axb4 31. Ra6 bxc3 32. Nxc3 Bb4
+33. b6 Bxc3 34. Bxc3 h6 35. b7 Re3 36. Bxf7+ 1-0
+
+[Event "New Orleans"]
+[Site "New Orleans USA"]
+[Date "1920.??.??"]
+[Round "?"]
+[White "Adams, Edwin"]
+[Black "Torre, Carlos"]
+[Result "1-0"]
+[Description "White's queen is offered again and again until Black runs out of defenders."]
+
+1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Qxd4 Nc6 5. Bb5 Bd7 6. Bxc6 Bxc6 7. Nc3 Nf6
+8. O-O Be7 9. Nd5 Bxd5 10. exd5 O-O 11. Bg5 c6 12. c4 cxd5 13. cxd5 Re8
+14. Rfe1 a5 15. Re2 Rc8 16. Rae1 Qd7 17. Bxf6 Bxf6 18. Qg4 Qb5 19. Qc4 Qd7
+20. Qc7 Qb5 21. a4 Qxa4 22. Re4 Qb5 23. Qxb7 1-0
+
+[Event "Karlsbad"]
+[Site "Karlsbad CZE"]
+[Date "1923.??.??"]
+[Round "?"]
+[White "Gruenfeld, Ernst"]
+[Black "Alekhine, Alexander"]
+[Result "0-1"]
+[Description "Alekhine's deep strategy against a great opening expert."]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Be7 5. Bg5 Nbd7 6. e3 O-O 7. Rc1 c6 8. Qc2
+a6 9. a3 h6 10. Bh4 Re8 11. Bd3 dxc4 12. Bxc4 b5 13. Ba2 c5 14. Rd1 cxd4
+15. Nxd4 Qb6 16. Bb1 Bb7 17. O-O Rac8 18. Qd2 Ne5 19. Bxf6 Bxf6 20. Qc2 g6
+21. Qe2 Nc4 22. Be4 Bg7 23. Bxb7 Qxb7 24. Rc1 e5 25. Nb3 e4 26. Nd4 Red8
+27. Rfd1 Ne5 28. Na2 Nd3 29. Rxc8 Qxc8 30. f3 Rxd4 31. fxe4 Nf4 32. exf4 Qc4
+33. Qxc4 Rxd1+ 34. Qf1 Bd4+ 0-1
+
+[Event "Copenhagen"]
+[Site "Copenhagen DEN"]
+[Date "1923.??.??"]
+[Round "?"]
+[White "Saemisch, Friedrich"]
+[Black "Nimzowitsch, Aron"]
+[Result "0-1"]
+[Description "The Immortal Zugzwang Game. White runs out of useful moves."]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 5. Bg2 Be7 6. Nc3 O-O 7. O-O d5 8. Ne5
+c6 9. cxd5 cxd5 10. Bf4 a6 11. Rc1 b5 12. Qb3 Nc6 13. Nxc6 Bxc6 14. h3 Qd7
+15. Kh2 Nh5 16. Bd2 f5 17. Qd1 b4 18. Nb1 Bb5 19. Rg1 Bd6 20. e4 fxe4 21. Qxh5
+Rxf2 22. Qg5 Raf8 23. Kh1 R8f5 24. Qe3 Bd3 25. Rce1 h6 0-1
+
+[Event "Paris"]
+[Site "Paris FRA"]
+[Date "1924.??.??"]
+[Round "?"]
+[White "Gibaud, Amedee"]
+[Black "Lazard, Frederic"]
+[Result "0-1"]
+[Description "One of the shortest losses by a master: four moves."]
+
+1. d4 Nf6 2. Nd2 e5 3. dxe5 Ng4 4. h3 Ne3 0-1
+
+[Event "Moscow"]
+[Site "Moscow URS"]
+[Date "1925.??.??"]
+[Round "?"]
+[White "Torre, Carlos"]
+[Black "Lasker, Emanuel"]
+[Result "1-0"]
+[Description "The famous windmill: White's rook wins piece after piece with discovered checks."]
+
+1. d4 Nf6 2. Nf3 e6 3. Bg5 c5 4. e3 cxd4 5. exd4 Be7 6. Nbd2 d6 7. c3 Nbd7
+8. Bd3 b6 9. Nc4 Bb7 10. Qe2 Qc7 11. O-O O-O 12. Rfe1 Rfe8 13. Rad1 Nf8
+14. Bc1 Nd5 15. Ng5 b5 16. Na3 b4 17. cxb4 Nxb4 18. Qh5 Bxg5 19. Bxg5 Nxd3
+20. Rxd3 Qa5 21. b4 Qf5 22. Rg3 h6 23. Nc4 Qd5 24. Ne3 Qb5 25. Bf6 Qxh5
+26. Rxg7+ Kh8 27. Rxf7+ Kg8 28. Rg7+ Kh8 29. Rxb7+ Kg8 30. Rg7+ Kh8 31. Rg5+
+Kh7 32. Rxh5 Kg6 33. Rh3 Kxf6 34. Rxh6+ Kg5 35. Rh3 Reb8 36. Rg3+ Kf6 37. Rf3+
+Kg6 38. a3 a5 39. bxa5 Rxa5 40. Nc4 Rd5 41. Rf4 Nd7 42. Rxe6+ Kg5 43. g3 1-0
+
+[Event "New York"]
+[Site "New York USA"]
+[Date "1927.??.??"]
+[Round "?"]
+[White "Capablanca, Jose Raul"]
+[Black "Spielmann, Rudolf"]
+[Result "1-0"]
+[Description "Capablanca's smooth play in the Queen's Gambit."]
+
+1. d4 d5 2. Nf3 e6 3. c4 Nd7 4. Nc3 Ngf6 5. Bg5 Bb4 6. cxd5 exd5 7. Qa4 Bxc3+
+8. bxc3 O-O 9. e3 c5 10. Bd3 c4 11. Bc2 Qe7 12. O-O a6 13. Rfe1 Qe6 14. Nd2 b5
+15. Qa5 Ne4 16. Nxe4 dxe4 17. a4 Qd5 18. axb5 Qxg5 19. Bxe4 Rb8 20. bxa6 Rb5
+21. Qc7 Nb6 22. a7 Bh3 23. Reb1 Rxb1+ 24. Rxb1 f5 25. Bf3 f4 26. exf4 1-0
+
+[Event "Vienna"]
+[Site "Vienna AUT"]
+[Date "1929.??.??"]
+[Round "?"]
+[White "Spielmann, Rudolf"]
+[Black "Hoenlinger, Baldur"]
+[Result "1-0"]
+[Description "A Spielmann attack in full flow."]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng3 e6 6. Nf3 c5 7. Bd3 Nc6
+8. dxc5 Bxc5 9. a3 O-O 10. O-O b6 11. b4 Be7 12. Bb2 Qc7 13. b5 Na5 14. Ne5
+Bb7 15. Ng4 Qd8 16. Ne3 Nd5 17. Qh5 g6 18. Ng4 Bf6 19. Nxf6+ Nxf6 20. Qh6 Rc8
+21. Rad1 Qe7 22. Rfe1 Ne8 23. Nf5 Qc5 24. Re5 Bd5 25. Ne7+ Qxe7 26. Qxh7+ Kxh7
+27. Rh5+ Kg8 28. Rh8# 1-0
+
+[Event "AVRO"]
+[Site "Netherlands"]
+[Date "1938.??.??"]
+[Round "?"]
+[White "Botvinnik, Mikhail"]
+[Black "Capablanca, Jose Raul"]
+[Result "1-0"]
+[Description "Botvinnik's famous bishop sacrifice against the former World Champion."]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 d5 5. a3 Bxc3+ 6. bxc3 c5 7. cxd5 exd5
+8. Bd3 O-O 9. Ne2 b6 10. O-O Ba6 11. Bxa6 Nxa6 12. Bb2 Qd7 13. a4 Rfe8 14. Qd3
+c4 15. Qc2 Nb8 16. Rae1 Nc6 17. Ng3 Na5 18. f3 Nb3 19. e4 Qxa4 20. e5 Nd7
+21. Qf2 g6 22. f4 f5 23. exf6 Nxf6 24. f5 Rxe1 25. Rxe1 Re8 26. Re6 Rxe6
+27. fxe6 Kg7 28. Qf4 Qe8 29. Qe5 Qe7 30. Ba3 Qxa3 31. Nh5+ gxh5 32. Qg5+ Kf8
+33. Qxf6+ Kg8 34. e7 Qc1+ 35. Kf2 Qc2+ 36. Kg3 Qd3+ 37. Kh4 Qe4+ 38. Kxh5 Qe2+
+39. Kh4 Qe4+ 40. g4 Qe1+ 41. Kh5 1-0
+
+[Event "Venice"]
+[Site "Venice ITA"]
+[Date "1948.??.??"]
+[Round "?"]
+[White "Tartakower, Savielly"]
+[Black "Euwe, Max"]
+[Result "0-1"]
+[Description "Euwe outplays one of chess's great wits."]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Bb6 5. d4 Qe7 6. O-O d6 7. h3 Nf6 8. Re1
+O-O 9. Na3 Nd8 10. Bf1 Ne8 11. Nc4 f6 12. a4 c6 13. Nxb6 axb6 14. Qb3+ Ne6
+15. Qxb6 g5 16. Bc4 h6 17. h4 Kh7 18. hxg5 hxg5 19. dxe5 dxe5 20. Be3 Rh8
+21. g3 Kg6 22. Kg2 Nf4+ 23. gxf4 Bh3+ 24. Kg3 exf4+ 25. Bxf4 Qd7 26. Nh2 gxf4+
+27. Kxf4 Rh4+ 28. Ke3 Bg2 29. Nf3 Rxe4+ 30. Kxe4 Nd6+ 31. Kd3 Qf5+ 32. Kd4
+Qf4+ 33. Kd3 Qxc4+ 34. Kc2 Bxf3 35. b3 Be4+ 36. Kb2 Qd3 37. Rg1+ Kf7 38. Rac1
+Qd2+ 39. Ka3 Nc4+ 40. bxc4 Rxa4+ 41. Kxa4 Qa2+ 42. Kb4 Qb2+ 0-1
+
+[Event "Candidates Tournament"]
+[Site "Zurich SUI"]
+[Date "1953.??.??"]
+[Round "?"]
+[White "Geller, Efim"]
+[Black "Euwe, Max"]
+[Result "0-1"]
+[Description "Euwe's counterattack against Geller's pawn storm."]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 c5 5. a3 Bxc3+ 6. bxc3 b6 7. Bd3 Bb7 8. f3
+Nc6 9. Ne2 O-O 10. O-O Na5 11. e4 Ne8 12. Ng3 cxd4 13. cxd4 Rc8 14. f4 Nxc4
+15. f5 f6 16. Rf4 b5 17. Rh4 Qb6 18. e5 Nxe5 19. fxe6 Nxd3 20. Qxd3 Qxe6
+21. Qxh7+ Kf7 22. Bh6 Rh8 23. Qxh8 Rc2 24. Rc1 Rxg2+ 25. Kf1 Qb3 26. Ke1 Qf3
+0-1
+
+[Event "Rosenwald Memorial"]
+[Site "New York USA"]
+[Date "1956.10.17"]
+[Round "?"]
+[White "Byrne, Donald"]
+[Black "Fischer, Robert James"]
+[Result "0-1"]
+[Description "The Game of the Century. Thirteen-year-old Fischer gives up his queen."]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. d4 O-O 5. Bf4 d5 6. Qb3 dxc4 7. Qxc4 c6
+8. e4 Nbd7 9. Rd1 Nb6 10. Qc5 Bg4 11. Bg5 Na4 12. Qa3 Nxc3 13. bxc3 Nxe4
+14. Bxe7 Qb6 15. Bc4 Nxc3 16. Bc5 Rfe8+ 17. Kf1 Be6 18. Bxb6 Bxc4+ 19. Kg1
+Ne2+ 20. Kf1 Nxd4+ 21. Kg1 Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6 24. Qb4 Ra4 25. Qxb6
+Nxd1 26. h3 Rxa2 27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+ Bf8 30. Nxe1 Bd5 31. Nf3
+Ne4 32. Qb8 b5 33. h4 h5 34. Ne5 Kg7 35. Kg1 Bc5+ 36. Kf1 Ng3+ 37. Ke1 Bb4+
+38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2# 0-1
+
+[Event "New Jersey Open"]
+[Site "East Orange USA"]
+[Date "1957.??.??"]
+[Round "?"]
+[White "Fischer, Robert James"]
+[Black "Sherwin, James"]
+[Result "1-0"]
+[Description "The young Fischer in a King's Indian Attack."]
+
+1. e4 c5 2. Nf3 e6 3. d3 Nc6 4. g3 Nf6 5. Bg2 Be7 6. O-O O-O 7. Nbd2 Rb8
+8. Re1 d6 9. c3 b6 10. d4 Qc7 11. e5 Nd5 12. exd6 Bxd6 13. Ne4 c4 14. Nxd6
+Qxd6 15. Ng5 Nce7 16. Qc2 Ng6 17. h4 Nf6 18. Nxh7 Nxh7 19. h5 Nh4 20. Bf4 Qd8
+21. gxh4 Rb7 22. h6 Qxh4 23. hxg7 Kxg7 24. Re4 Qh5 25. Re3 f5 26. Rh3 Qe8
+27. Be5+ Nf6 28. Qd2 Kf7 29. Qg5 Qe7 30. Bxf6 Qxf6 31. Rh7+ Ke8 32. Qxf6 Rxh7
+33. Bc6+ 1-0
+
+[Event "RSFSR Championship"]
+[Site "Sochi URS"]
+[Date "1958.??.??"]
+[Round "?"]
+[White "Polugaevsky, Lev"]
+[Black "Nezhmetdinov, Rashid"]
+[Result "0-1"]
+[Description "Nezhmetdinov's dazzling queen sacrifice."]
+
+1. d4 Nf6 2. c4 d6 3. Nc3 e5 4. e4 exd4 5. Qxd4 Nc6 6. Qd2 g6 7. b3 Bg7 8. Bb2
+O-O 9. Bd3 Ng4 10. Nge2 Qh4 11. Ng3 Nge5 12. O-O f5 13. f3 Bh6 14. Qd1 f4
+15. Nge2 g5 16. Nd5 g4 17. g3 fxg3 18. hxg3 Qh3 19. f4 Be6 20. Bc2 Rf7 21. Kf2
+Qh2+ 22. Ke3 Bxd5 23. cxd5 Nb4 24. Rh1 Rxf4 25. Rxh2 Rf3+ 26. Kd4 Bg7 27. a4
+c5+ 28. dxc6 bxc6 29. Bd3 Nexd3+ 30. Kc4 d5+ 31. exd5 cxd5+ 32. Kb5 Rb8+
+33. Ka5 Nc6+ 0-1
+
+[Event "Interzonal"]
+[Site "Portoroz SLO"]
+[Date "1958.??.??"]
+[Round "?"]
+[White "Tal, Mikhail"]
+[Black "Fuster, Geza"]
+[Result "1-0"]
+[Description "A young Tal sacrifices and attacks."]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Nf3 Ngf6 6. Nxf6+ Nxf6 7. Bc4 Bf5
+8. Qe2 e6 9. Bg5 Be7 10. O-O-O h6 11. Bh4 Ne4 12. g4 Bh7 13. Bg3 Nxg3 14. fxg3
+Qc7 15. Ne5 Bd6 16. h4 f6 17. Bxe6 fxe5 18. dxe5 Be7 19. Rhf1 Rf8 20. Rxf8+
+Bxf8 21. Qf3 Qe7 22. Qb3 Rb8 23. Bd7+ Qxd7 24. Rxd7 Kxd7 25. Qf7+ Be7 26. e6+
+Kd8 27. Qxg7 Be4 28. Qe5 1-0
+
+[Event "US Championship"]
+[Site "New York USA"]
+[Date "1963.12.18"]
+[Round "?"]
+[White "Byrne, Robert"]
+[Black "Fischer, Robert James"]
+[Result "0-1"]
+[Description "Fischer's brilliancy that grandmasters watching thought was lost for Black."]
+
+1. d4 Nf6 2. c4 g6 3. g3 c6 4. Bg2 d5 5. cxd5 cxd5 6. Nc3 Bg7 7. e3 O-O
+8. Nge2 Nc6 9. O-O b6 10. b3 Ba6 11. Ba3 Re8 12. Qd2 e5 13. dxe5 Nxe5 14. Rfd1
+Nd3 15. Qc2 Nxf2 16. Kxf2 Ng4+ 17. Kg1 Nxe3 18. Qd2 Nxg2 19. Kxg2 d4 20. Nxd4
+Bb7+ 21. Kf1 Qd7 0-1
+
+[Event "Candidates Final"]
+[Site "Buenos Aires ARG"]
+[Date "1971.??.??"]
+[Round "?"]
+[White "Fischer, Robert James"]
+[Black "Petrosian, Tigran"]
+[Result "1-0"]
+[Description "Fischer on the road to the World Championship."]
+
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 a6 5. Bd3 Nc6 6. Nxc6 bxc6 7. O-O d5
+8. c4 Nf6 9. cxd5 cxd5 10. exd5 exd5 11. Nc3 Be7 12. Qa4+ Qd7 13. Re1 Qxa4
+14. Nxa4 Be6 15. Be3 O-O 16. Bc5 Rfe8 17. Bxe7 Rxe7 18. b4 Kf8 19. Nc5 Bc8
+20. f3 Rea7 21. Re5 Bd7 22. Nxd7+ Rxd7 23. Rc1 Rd6 24. Rc7 Nd7 25. Re2 g6
+26. Kf2 h5 27. f4 h4 28. Kf3 f5 29. Ke3 d4+ 30. Kd2 Nb6 31. Ree7 Nd5 32. Rf7+
+Ke8 33. Rb7 Nxb4 34. Bc4 1-0
+
+[Event "World Championship"]
+[Site "Reykjavik ISL"]
+[Date "1972.07.23"]
+[Round "?"]
+[White "Fischer, Robert James"]
+[Black "Spassky, Boris"]
+[Result "1-0"]
+[Description "Game six. Spassky joined the applause at the end."]
+
+1. c4 e6 2. Nf3 d5 3. d4 Nf6 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5
+Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Rc1 Be6 12. Qa4 c5 13. Qa3 Rc8 14. Bb5 a6
+15. dxc5 bxc5 16. O-O Ra7 17. Be2 Nd7 18. Nd4 Qf8 19. Nxe6 fxe6 20. e4 d4
+21. f4 Qe7 22. e5 Rb8 23. Bc4 Kh8 24. Qh3 Nf8 25. b3 a5 26. f5 exf5 27. Rxf5
+Nh7 28. Rcf1 Qd8 29. Qg3 Re7 30. h4 Rbb7 31. e6 Rbc7 32. Qe5 Qe8 33. a4 Qd8
+34. R1f2 Qe8 35. R2f3 Qd8 36. Bd3 Qe8 37. Qe4 Nf6 38. Rxf6 gxf6 39. Rxf6 Kg8
+40. Bc4 Kh8 41. Qf4 1-0
+
+[Event "World Championship"]
+[Site "Moscow URS"]
+[Date "1985.10.15"]
+[Round "?"]
+[White "Karpov, Anatoly"]
+[Black "Kasparov, Garry"]
+[Result "0-1"]
+[Description "Game sixteen. Kasparov's knight on d3 paralyzes White."]
+
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6 5. Nb5 d6 6. c4 Nf6 7. N1c3 a6
+8. Na3 d5 9. cxd5 exd5 10. exd5 Nb4 11. Be2 Bc5 12. O-O O-O 13. Bf3 Bf5
+14. Bg5 Re8 15. Qd2 b5 16. Rad1 Nd3 17. Nab1 h6 18. Bh4 b4 19. Na4 Bd6 20. Bg3
+Rc8 21. b3 g5 22. Bxd6 Qxd6 23. g3 Nd7 24. Bg2 Qf6 25. a3 a5 26. axb4 axb4
+27. Qa2 Bg6 28. d6 g4 29. Qd2 Kg7 30. f3 Qxd6 31. fxg4 Qd4+ 32. Kh1 Nf6
+33. Rf4 Ne4 34. Qxd3 Nf2+ 35. Rxf2 Bxd3 36. Rfd2 Qe3 37. Rxd3 Rc1 38. Nb2 Qf2
+39. Nd2 Rxd1+ 40. Nxd1 Re1+ 0-1
+
+[Event "Thessaloniki Olympiad"]
+[Site "Thessaloniki GRE"]
+[Date "1988.??.??"]
+[Round "?"]
+[White "Polgar, Judit"]
+[Black "Angelova, Ivanka"]
+[Result "1-0"]
+[Description "A twelve-year-old Judit Polgar finishes with a mating attack."]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 4. O-O Bg7 5. c3 e5 6. d4 cxd4 7. cxd4 Nxd4
+8. Nxd4 exd4 9. e5 Ne7 10. Bg5 O-O 11. Qxd4 Nc6 12. Qh4 Qb6 13. Nc3 Bxe5
+14. Rae1 Bxc3 15. bxc3 Qxb5 16. Qh6 Qf5 17. Qxf8+ Kxf8 18. Bh6+ Kg8 19. Re8#
+1-0
+
+[Event "Candidates Match"]
+[Site "Brussels BEL"]
+[Date "1991.??.??"]
+[Round "?"]
+[White "Ivanchuk, Vassily"]
+[Black "Yusupov, Artur"]
+[Result "0-1"]
+[Description "A wild Candidates game where every piece is in the fight."]
+
+1. c4 e5 2. g3 d6 3. Bg2 g6 4. d4 Nd7 5. Nc3 Bg7 6. Nf3 Ngf6 7. O-O O-O 8. Qc2
+Re8 9. Rd1 c6 10. b3 Qe7 11. Ba3 e4 12. Ng5 e3 13. f4 Nf8 14. b4 Bf5 15. Qb3
+h6 16. Nf3 Ng4 17. b5 g5 18. bxc6 bxc6 19. Ne5 gxf4 20. Nxc6 Qg5 21. Bxd6 Ng6
+22. Nd5 Qh5 23. h4 Nxh4 24. gxh4 Qxh4 25. Nde7+ Kh8 26. Nxf5 Qh2+ 27. Kf1 Re6
+28. Qb7 Rg6 29. Qxa8+ Kh7 30. Qg8+ Kxg8 31. Nce7+ Kh7 32. Nxg6 fxg6 33. Nxg7
+Nf2 34. Bxf4 Qxf4 35. Ne6 Qh2 36. Rdb1 Nh3 37. Rb7+ Kh8 38. Rb8+ Qxb8 39. Bxh3
+Qg3 0-1
+
+[Event "Tilburg"]
+[Site "Tilburg NED"]
+[Date "1991.??.??"]
+[Round "?"]
+[White "Short, Nigel"]
+[Black "Timman, Jan"]
+[Result "1-0"]
+[Description "The king walk: White's king marches up the board to support the mate."]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 Nb6 6. Bb3 Bg7 7. Qe2 Nc6 8. O-O
+O-O 9. h3 a5 10. a4 dxe5 11. dxe5 Nd4 12. Nxd4 Qxd4 13. Re1 e6 14. Nd2 Nd5
+15. Nf3 Qc5 16. Qe4 Qb4 17. Bc4 Nb6 18. b3 Nxc4 19. bxc4 Re8 20. Rd1 Qc5
+21. Qh4 b6 22. Be3 Qc6 23. Bh6 Bh8 24. Rd8 Bb7 25. Rad1 Bg7 26. R8d7 Rf8
+27. Bxg7 Kxg7 28. R1d4 Rae8 29. Qf6+ Kg8 30. h4 h5 31. Kh2 Rc8 32. Kg3 Rce8
+33. Kf4 Bc8 34. Kg5 1-0
+
+[Event "World Championship"]
+[Site "London ENG"]
+[Date "1993.??.??"]
+[Round "?"]
+[White "Kasparov, Garry"]
+[Black "Short, Nigel"]
+[Result "1-0"]
+[Description "From Kasparov's title defense against Short."]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. a4
+Bb7 9. d3 d6 10. Nbd2 Nd7 11. c3 Nc5 12. axb5 axb5 13. Rxa8 Bxa8 14. Bc2 Bf6
+15. b4 Ne6 16. Nf1 Bb7 17. Ne3 g6 18. Bb3 Bg7 19. h4 Bc8 20. h5 Kh8 21. Nd5 g5
+22. Ne3 Nf4 23. g3 Nxh5 24. Nf5 Bxf5 25. exf5 Qd7 26. Bxg5 h6 27. Nh4 Nf6
+28. Bxf6 Bxf6 29. Qh5 Kh7 30. Ng2 Ne7 31. Ne3 Ng8 32. d4 exd4 33. cxd4 Bxd4
+34. Ng4 Kg7 35. Nxh6 Bf6 36. Bxf7 1-0
+
+[Event "IBM Man-Machine"]
+[Site "New York USA"]
+[Date "1997.05.11"]
+[Round "?"]
+[White "Deep Blue"]
+[Black "Kasparov, Garry"]
+[Result "1-0"]
+[Description "Game six. The first time a computer beat the World Champion in a match."]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Ng5 Ngf6 6. Bd3 e6 7. N1f3 h6
+8. Nxe6 Qe7 9. O-O fxe6 10. Bg6+ Kd8 11. Bf4 b5 12. a4 Bb7 13. Re1 Nd5 14. Bg3
+Kc8 15. axb5 cxb5 16. Qd3 Bc6 17. Bf5 exf5 18. Rxe7 Bxe7 19. c4 1-0
+
+[Event "Hoogovens"]
+[Site "Wijk aan Zee NED"]
+[Date "1999.01.20"]
+[Round "?"]
+[White "Kasparov, Garry"]
+[Black "Topalov, Veselin"]
+[Result "1-0"]
+[Description "Kasparov's Immortal: a rook sacrifice and a king hunt across the board."]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5 7. Nge2 Nbd7 8. Bh6
+Bxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4
+15. Rxd4 c5 16. Rd1 Nb6 17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7
+21. Rhe1 d4 22. Nd5 Nbxd5 23. exd5 Qd6 24. Rxd4 cxd4 25. Re7+ Kb6 26. Qxd4+
+Kxa5 27. b4+ Ka4 28. Qc3 Qxd5 29. Ra7 Bb7 30. Rxb7 Qc4 31. Qxf6 Kxa3 32. Qxa6+
+Kxb4 33. c3+ Kxc3 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 Rxd7 38. Bxc4
+bxc4 39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2 44. Qa7 1-0
+
+[Event "Tata Steel"]
+[Site "Wijk aan Zee NED"]
+[Date "2013.01.15"]
+[Round "?"]
+[White "Aronian, Levon"]
+[Black "Anand, Viswanathan"]
+[Result "0-1"]
+[Description "Anand's sacrifices blow open the white king."]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5
+8. Bd3 Bd6 9. O-O O-O 10. Qc2 Bb7 11. a3 Rc8 12. Ng5 c5 13. Nxh7 Ng4 14. f4
+cxd4 15. exd4 Bc5 16. Be2 Nde5 17. Bxg4 Bxd4+ 18. Kh1 Nxg4 19. Nxf8 f5 20. Ng6
+Qf6 21. h3 Qxg6 22. Qe2 Qh5 23. Qd3 Be3 0-1
+
+[Event "Chinese Chess League"]
+[Site "China"]
+[Date "2017.11.04"]
+[Round "?"]
+[White "Bai, Jinshi"]
+[Black "Ding, Liren"]
+[Result "0-1"]
+[Description "Ding Liren's spectacular king hunt."]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3 O-O 5. Bg5 c5 6. e3 cxd4 7. Qxd4 Nc6
+8. Qd3 h6 9. Bh4 d5 10. Rd1 g5 11. Bg3 Ne4 12. Nd2 Nc5 13. Qc2 d4 14. Nf3 e5
+15. Nxe5 dxc3 16. Rxd8 cxb2+ 17. Ke2 Rxd8 18. Qxb2 Na4 19. Qc2 Nc3+ 20. Kf3
+Rd4 21. h3 h5 22. Bh2 g4+ 23. Kg3 Rd2 24. Qb3 Ne4+ 25. Kh4 Be7+ 26. Kxh5 Kg7
+27. Bf4 Bf5 28. Bh6+ Kh7 29. Qxb7 Rxf2 30. Bg5 Rh8 31. Nxf7 Bg6+ 32. Kxg4 Ne5+
+0-1
+

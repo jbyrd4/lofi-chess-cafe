@@ -2,7 +2,7 @@
 
 A Windows desktop app that plays famous and modern chess games move by move over human-made lofi music, laid out for recording with OBS, exporting straight to video, or running a 24/7 YouTube live stream.
 
-The full spec is in [docs/design.md](docs/design.md). The app is built one phase at a time; **phase 0 (setup)** is done.
+The full spec is in [docs/design.md](docs/design.md). The app is built one phase at a time; **phases 0 (setup) and 1 (chess core)** are done.
 
 ## What you need
 
@@ -33,7 +33,7 @@ LofiChessCafe\
   Media\  Sessions\  Exports\  Logs\
 ```
 
-The database (`library.db`) arrives in phase 1.
+It also creates `library.db` (the game database) and loads the 50-game starter pack into it, so the Library tab has games from the first run. **Import PGN…** on the Library tab adds more games; anything rejected (illegal moves, cut-off games) is listed in `Logs\import-YYYY-MM-DD.log`.
 
 ## Common changes
 
@@ -43,7 +43,9 @@ The database (`library.db`) arrives in phase 1.
 | A default for new installs | `src/ChessLoFi.Core/Settings/AppSettings.cs` |
 | Channel name, watermark, colors, fonts | `branding.json` in the library folder |
 | The library folder | Delete `%LOCALAPPDATA%\LofiChessCafe\library-location.json`; the app asks again on next start |
-| Logs | `Logs\app-YYYY-MM-DD.log` in the library folder |
+| Logs | `Logs\app-YYYY-MM-DD.log` and `Logs\import-YYYY-MM-DD.log` in the library folder |
+| The starter games | `samples/starter-games.pgn` (only loaded into an empty library) |
+| The database schema | An entity in `src/ChessLoFi.Data/Entities/`, then `dotnet tool restore` and `dotnet ef migrations add <Name> --project src/ChessLoFi.Data` |
 
 If `settings.json` has a typo, the app keeps your file as `settings.broken-<time>.json`, starts with defaults and tells you.
 
@@ -52,11 +54,13 @@ If `settings.json` has a typo, the app keeps your file as `settings.broken-<time
 | Project | What it is |
 | --- | --- |
 | `src/ChessLoFi.Core` | All logic, no UI and no database. Unit tested. See its README. |
+| `src/ChessLoFi.Data` | The SQLite library database (EF Core) and the PGN importer. See its README. |
 | `src/ChessLoFi.App` | The WPF app. Only displays things. See its README. |
-| `tests/ChessLoFi.Core.Tests` | xUnit tests for Core. |
-| `samples/` | Starter games and curated lists (filled in from phase 1). |
+| `tests/ChessLoFi.Core.Tests` | xUnit tests for Core: perft, rules, SAN, PGN, settings. |
+| `tests/ChessLoFi.Data.Tests` | xUnit tests for the database and importer. |
+| `samples/` | The starter pack of 50 famous games. |
 
-`ChessLoFi.Data`, `ChessLoFi.Audio`, `ChessLoFi.Obs` and `ChessLoFi.Export` are added in the phases that need them (1, 3, 7 and 8).
+`ChessLoFi.Audio`, `ChessLoFi.Obs` and `ChessLoFi.Export` are added in the phases that need them (3, 7 and 8).
 
 ## Rules this project follows
 

@@ -13,12 +13,15 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ChessLoFi.Core\ChessLoFi.Core.csproj" />
+    <ProjectReference Include="..\ChessLoFi.Data\ChessLoFi.Data.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- Channel branding (logo, watermark, cards), copied from the project's branding files. -->
     <Resource Include="Branding\*.png" />
     <None Include="Branding\*.svg" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The 50-game starter pack, imported into an empty library on first run. -->
+    <None Include="..\..\samples\starter-games.pgn" Link="Samples\starter-games.pgn" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
