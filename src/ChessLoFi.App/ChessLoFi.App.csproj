@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The WPF app: control window now, Stage window from phase 2. Only displays things; logic lives in ChessLoFi.Core. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>LofiChessCafe</AssemblyName>
+    <RootNamespace>ChessLoFi.App</RootNamespace>
+    <!-- Lets the project compile on non-Windows build machines too. It still only runs on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ChessLoFi.Core\ChessLoFi.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Channel branding (logo, watermark, cards), copied from the project's branding files. -->
+    <Resource Include="Branding\*.png" />
+    <None Include="Branding\*.svg" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
