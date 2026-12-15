@@ -42,7 +42,21 @@ public class MusicTimeline
 
     public TrackTransition Transition { get; }
     public double CrossfadeSeconds { get; }
-    public double TotalSeconds { get; }
+    public double TotalSeconds { get; private set; }
+
+    /// <summary>Seconds of fade-out at the very end (0 = none). Set by EndAt.</summary>
+    public double EndFadeSeconds { get; private set; }
+
+    /// <summary>
+    /// Cuts the music off at a set moment (the end of a session), fading out over the last
+    /// few seconds so it finishes cleanly with the games instead of mid-phrase.
+    /// </summary>
+    public MusicTimeline EndAt(double seconds, double fadeSeconds)
+    {
+        TotalSeconds = Math.Max(0, Math.Min(seconds, TotalSeconds));
+        EndFadeSeconds = Math.Clamp(fadeSeconds, 0, TotalSeconds);
+        return this;
+    }
     public int Count => durations.Length;
 
     public double StartOf(int track) => starts[track];
@@ -53,7 +67,7 @@ public class MusicTimeline
     {
         for (int i = durations.Length - 1; i >= 0; i--)
         {
-            if (seconds >= starts[i] && seconds < EndOf(i))
+            if (seconds >= starts[i] && seconds < EndOf(i) && seconds < TotalSeconds)
                 return i;
         }
         return null;
@@ -77,12 +91,15 @@ public class MusicTimeline
     {
         double start = starts[track];
         double end = EndOf(track);
-        if (seconds < start || seconds >= end)
+        if (seconds < start || seconds >= end || seconds >= TotalSeconds)
             return 0;
-        if (Transition != TrackTransition.Crossfade)
-            return 1;
 
         double volume = 1;
+        if (EndFadeSeconds > 0 && seconds > TotalSeconds - EndFadeSeconds)
+            volume = (TotalSeconds - seconds) / EndFadeSeconds;
+        if (Transition != TrackTransition.Crossfade)
+            return volume;
+
         if (track > 0)
         {
             double overlapIn = EndOf(track - 1) - start;

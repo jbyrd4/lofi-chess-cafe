@@ -35,6 +35,32 @@ LofiChessCafe\
 
 It also creates `library.db` (the game database) and loads the 50-game starter pack into it, so the Library tab has games from the first run. **Import PGN…** on the Library tab adds more games; anything rejected (illegal moves, cut-off games) is listed in `Logs\import-YYYY-MM-DD.log`.
 
+## Build a session and press Start
+
+The **Session builder** tab plays several games with music, from one button.
+
+1. Pick a **Length** (drag the slider, or type `2:00:00`, `4:30`, `90` or `1h30m`) and a **Speed**.
+2. Pick a **Music** style and, if you like, a **Player**, **Era**, **Event** or **Tag** to narrow the games.
+3. Press **▶ Start**. The app picks games that fill the length, sets the exact speed (within 20% of
+   yours) so the last game ends right on time, picks tracks of that style to cover it, and fades
+   the music out with the last game. Games you have used before go to the back of the queue.
+
+The lists below the buttons show what will play and when. **Build again** reshuffles. **Lead**
+changes what is fixed: *Speed leads* and *Playlist leads* play the games you selected on the
+Library tab (Ctrl+click to pick several), at your speed or squeezed into your length. A session
+shorter than one game plays the ending of a game ("from move 31").
+
+Before playing, the **publish check** looks for placeholders and anything not verified as
+human-made (music, background, pieces). If it finds one it names it, and offers a preview that
+isn't saved or counted. Otherwise Start also writes:
+
+- `Sessions\<date> <title>.json`: the session, to play again identically with **Load session…**
+- `Exports\<date> <title>\`: `youtube.txt` (title, description with chapters and credits, tags up to
+  500 characters, hashtags), `credits.txt`, `chapters.txt` and a copy of the session.
+
+The YouTube wording comes from `Templates\title.txt` and `Templates\description.txt` in the library,
+created with defaults the first time; edit them to change the wording.
+
 ## Add music and background art
 
 The app never ships music. You add tracks yourself, each with a license record, so every video can
@@ -107,6 +133,7 @@ Only the Stage is captured, never the control window.
 | The library folder | Delete `%LOCALAPPDATA%\LofiChessCafe\library-location.json`; the app asks again on next start |
 | Logs | `Logs\app-YYYY-MM-DD.log` and `Logs\import-YYYY-MM-DD.log` in the library folder |
 | Piece set, board colors, notation, coordinates, move click | The Play panel, or `look` and `audio` in `settings.json` |
+| YouTube title and description wording | `Templates\title.txt` and `Templates\description.txt` in the library |
 | Loudness target, crossfade or gap | The Music tab, or `audio` in `settings.json` |
 | Board colors themselves | `Media\Boards\<name>.json` in the library (add a file to add a scheme) |
 | Add a piece set | A folder in `Media\Pieces` with 12 PNGs and a `license.json` (see `src/ChessLoFi.App/Assets/Pieces/README.md`) |

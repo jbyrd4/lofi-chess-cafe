@@ -67,7 +67,7 @@
                         </WrapPanel>
                     </Border>
 
-                    <DataGrid x:Name="GamesGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                    <DataGrid x:Name="GamesGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended"
                               HeadersVisibility="Column" GridLinesVisibility="Horizontal" MouseDoubleClick="Play_Click">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="White" Binding="{Binding White}" Width="180" />
@@ -136,7 +136,118 @@
                 </DockPanel>
             </TabItem>
             <TabItem Header="Session builder">
-                <TextBlock Margin="16" Foreground="{StaticResource MutedTextBrush}" Text="Length, speed and playlist choices will appear here (phase 4)." />
+                <DockPanel Margin="8">
+                    <!-- Choices: what to play and for how long -->
+                    <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}" CornerRadius="6" Padding="12">
+                        <Grid>
+                            <Grid.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="Margin" Value="0,0,8,0" />
+                                </Style>
+                                <Style TargetType="ComboBox">
+                                    <Setter Property="Margin" Value="0,4,16,4" />
+                                    <Setter Property="MinWidth" Value="140" />
+                                </Style>
+                                <Style TargetType="TextBox">
+                                    <Setter Property="Margin" Value="0,4,16,4" />
+                                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Lead" />
+                            <WrapPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2">
+                                <ComboBox x:Name="LeadBox" MinWidth="220" SelectionChanged="SessionChoice_Changed" />
+                                <TextBlock x:Name="LeadHint" Foreground="{StaticResource MutedTextBrush}" />
+                            </WrapPanel>
+
+                            <TextBlock Grid.Row="1" Text="Length" />
+                            <Slider Grid.Row="1" Grid.Column="1" x:Name="LengthSlider" Minimum="0" Maximum="1" VerticalAlignment="Center"
+                                    ValueChanged="LengthSlider_Changed" ToolTip="10 seconds to 24 hours" />
+                            <TextBox Grid.Row="1" Grid.Column="2" x:Name="LengthBox" Width="90" Margin="12,4,0,4" LostFocus="LengthBox_Changed"
+                                     KeyDown="LengthBox_KeyDown" ToolTip="Type a length such as 2:00:00, 4:30, 90 or 1h30m" />
+
+                            <TextBlock Grid.Row="2" Text="Speed" />
+                            <Slider Grid.Row="2" Grid.Column="1" x:Name="SpeedSlider" Minimum="0" Maximum="1" VerticalAlignment="Center"
+                                    ValueChanged="SpeedSlider_Changed" ToolTip="1 move every 30 seconds to 10 moves a second" />
+                            <TextBlock Grid.Row="2" Grid.Column="2" x:Name="SpeedText" Width="230" Margin="12,0,0,0" Foreground="{StaticResource TextBrush}" />
+
+                            <TextBlock Grid.Row="3" Text="Music" />
+                            <WrapPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2">
+                                <ComboBox x:Name="SessionStyleBox" SelectionChanged="SessionChoice_Changed" />
+                                <TextBlock Text="Delay between games (s)" />
+                                <TextBox x:Name="DelayBox" Width="45" LostFocus="SessionChoice_Changed" />
+                                <TextBlock x:Name="TransitionNote" />
+                            </WrapPanel>
+
+                            <TextBlock Grid.Row="4" Text="Games" />
+                            <WrapPanel Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2">
+                                <TextBlock Text="Player" />
+                                <TextBox x:Name="PlayerFilterBox" Width="120" LostFocus="SessionChoice_Changed" />
+                                <TextBlock Text="Era" />
+                                <ComboBox x:Name="EraBox" SelectionChanged="SessionChoice_Changed" />
+                                <TextBlock Text="Event" />
+                                <TextBox x:Name="EventFilterBox" Width="120" LostFocus="SessionChoice_Changed" />
+                                <TextBlock Text="Tag" />
+                                <ComboBox x:Name="TagBox" SelectionChanged="SessionChoice_Changed" />
+                                <CheckBox x:Name="AllowRepeatsBox" Content="Repeat games if they run out" Foreground="{StaticResource TextBrush}"
+                                          VerticalAlignment="Center" Click="SessionChoice_Changed" />
+                            </WrapPanel>
+
+                            <WrapPanel Grid.Row="5" Grid.ColumnSpan="3" Margin="0,8,0,0">
+                                <Button x:Name="StartSessionButton" Content="▶  Start" FontSize="16" FontWeight="SemiBold" Padding="22,6" Margin="0,4,8,4"
+                                        Click="StartSession_Click" ToolTip="Builds the session if needed, then plays games and music together on the Stage" />
+                                <Button Content="Stop" Click="StopSession_Click" Margin="0,4,16,4" />
+                                <Button Content="Build again (new shuffle)" Click="Rebuild_Click" Margin="0,4,8,4" />
+                                <Button Content="Save session…" Click="SaveSession_Click" Margin="0,4,8,4" />
+                                <Button Content="Load session…" Click="LoadSession_Click" Margin="0,4,16,4" />
+                                <TextBlock x:Name="SessionStatus" Foreground="{StaticResource TextBrush}" />
+                            </WrapPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Warnings and the publish check -->
+                    <TextBlock DockPanel.Dock="Top" x:Name="SessionWarnings" TextWrapping="Wrap" Margin="4,8,4,0" Foreground="{StaticResource WarmBrush}" />
+
+                    <!-- The built session: games and tracks with their times -->
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <DataGrid x:Name="SessionGamesGrid" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal" Margin="0,0,8,0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Starts" Binding="{Binding Starts}" Width="70" />
+                                <DataGridTextColumn Header="Game" Binding="{Binding Label}" Width="*" />
+                                <DataGridTextColumn Header="Moves" Binding="{Binding Moves}" Width="110" />
+                                <DataGridTextColumn Header="Speed" Binding="{Binding Speed}" Width="90" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <DataGrid Grid.Column="1" x:Name="SessionTracksGrid" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Starts" Binding="{Binding Starts}" Width="70" />
+                                <DataGridTextColumn Header="Track" Binding="{Binding Title}" Width="*" />
+                                <DataGridTextColumn Header="Length" Binding="{Binding Length}" Width="60" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </DockPanel>
             </TabItem>
             <TabItem Header="Review queue">
                 <TextBlock Margin="16" Foreground="{StaticResource MutedTextBrush}" Text="Assets and names waiting for review will appear here (phase 5)." />
