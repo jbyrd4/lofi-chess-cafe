@@ -142,6 +142,28 @@ public class TagsAndCreditsTests
         Assert.Equal("Ana Lee", tags.Artist);
     }
 
+    [Fact]
+    public void Reads_id3v2_2_title_and_artist()
+    {
+        // Incompetech's MP3s use the older ID3v2.2 layout: 3-letter frame names, 3-byte sizes.
+        using var temp = new TempFolder();
+        string path = temp.File("x.mp3");
+        var body = new List<byte>();
+        foreach (var (id, text) in new[] { ("TT2", "Lobby Time"), ("TP1", "Kevin MacLeod") })
+        {
+            byte[] data = [0, .. System.Text.Encoding.Latin1.GetBytes(text), 0];
+            body.AddRange(System.Text.Encoding.ASCII.GetBytes(id));
+            body.AddRange([0, 0, (byte)data.Length]);
+            body.AddRange(data);
+        }
+        byte[] header = [(byte)'I', (byte)'D', (byte)'3', 2, 0, 0, 0, 0, 0, (byte)body.Count];
+        File.WriteAllBytes(path, [.. header, .. body, 0xFF, 0xFB]);
+
+        AudioTags tags = AudioTags.Read(path);
+        Assert.Equal("Lobby Time", tags.Title);
+        Assert.Equal("Kevin MacLeod", tags.Artist);
+    }
+
     private static byte[] Id3Tag(params (string Id, string Text)[] frames)
     {
         var body = new List<byte>();
