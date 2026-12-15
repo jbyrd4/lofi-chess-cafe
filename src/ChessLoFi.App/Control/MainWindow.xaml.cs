@@ -19,7 +19,8 @@ namespace ChessLoFi.App.Control;
 
 public partial class MainWindow : Window
 {
-    // Music playback and the Music tab are in MainWindow.Music.cs.
+    // Music playback and the Music tab are in MainWindow.Music.cs; the Session builder tab is in
+    // MainWindow.Session.cs.
 
     private readonly OpenLibrary library;
     private readonly LibraryDbContext db;
@@ -41,6 +42,7 @@ public partial class MainWindow : Window
         LoadChoices();
         LoadGames();
         LoadMusic();
+        LoadSessionChoices();
     }
 
     private AppSettings Settings => library.Settings;
@@ -121,20 +123,26 @@ public partial class MainWindow : Window
         StageGame stageGame = StageGame.FromLibrary(game);
 
         var speed = (SpeedChoice)SpeedBox.SelectedItem;
-        if (stage == null)
-        {
-            var (width, height) = SelectedStageSize();
-            stage = new StageWindow(width, height);
-            stage.Closed += (_, _) => stage = null;
-            stage.Show();
-            ApplyBackground();
-            ShowCurrentTrackOnStage(cardSeconds: 0);
-            Activate(); // keep the control window in front; OBS captures the Stage even when it's behind
-            Log.Info($"Stage opened at {width}×{height}");
-        }
-
-        stage.Play(stageGame, speed.SecondsPerMove, Settings.Playback, (Notation)NotationBox.SelectedItem,
+        OpenStage().Play(stageGame, speed.SecondsPerMove, Settings.Playback, (Notation)NotationBox.SelectedItem,
                    look, ClickBox.IsChecked == true, Settings.Audio.MoveClickVolume);
+    }
+
+    /// <summary>The Stage window, opened at the chosen size if it isn't open yet.</summary>
+    private StageWindow OpenStage()
+    {
+        if (stage != null)
+            return stage;
+
+        var (width, height) = SelectedStageSize();
+        stage = new StageWindow(width, height);
+        stage.Closed += (_, _) => { stage = null; OnStageClosed(); };
+        stage.SessionFinished += (_, _) => OnStageFinished();
+        stage.Show();
+        ApplyBackground();
+        ShowCurrentTrackOnStage(cardSeconds: 0);
+        Activate(); // keep the control window in front; OBS captures the Stage even when it's behind
+        Log.Info($"Stage opened at {width}×{height}");
+        return stage;
     }
 
     private (int Width, int Height) SelectedStageSize()

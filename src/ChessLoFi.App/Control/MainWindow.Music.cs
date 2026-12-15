@@ -137,16 +137,19 @@ public partial class MainWindow
 
         var timeline = new MusicTimeline(tracks.Select(t => t.DurationSeconds).ToList(), transition,
                                          Settings.Audio.CrossfadeSeconds, Settings.Audio.GapSeconds);
-        var playerTracks = tracks.Select(t => new PlayerTrack(
-            Path.Combine(library.Folder.Root, t.FilePath),
-            LoudnessMeter.GainToTarget(t.LoudnessLufs, Settings.Audio.LoudnessTargetLufs))).ToList();
+        StartMusic(tracks, tracks.Select(t => LoudnessMeter.GainToTarget(t.LoudnessLufs, Settings.Audio.LoudnessTargetLufs)).ToList(), timeline);
+        Log.Info($"Music: playing {tracks.Count} tracks, {transition} {seconds:0.#} s, target {Settings.Audio.LoudnessTargetLufs} LUFS, " +
+                 $"{TimeSpan.FromSeconds(timeline.TotalSeconds):h\\:mm\\:ss} total");
+    }
 
+    /// <summary>Plays tracks (with their gains in dB) on a timeline; also used by sessions.</summary>
+    private void StartMusic(List<Track> tracks, IReadOnlyList<double> gainsDb, MusicTimeline timeline)
+    {
+        var playerTracks = tracks.Select((t, i) => new PlayerTrack(Path.Combine(library.Folder.Root, t.FilePath), gainsDb[i])).ToList();
         playingTracks = tracks;
         nowPlayingIndex = null;
         player.Play(playerTracks, timeline);
         musicClock.Start();
-        Log.Info($"Music: playing {tracks.Count} tracks, {transition} {seconds:0.#} s, target {Settings.Audio.LoudnessTargetLufs} LUFS, " +
-                 $"{TimeSpan.FromSeconds(timeline.TotalSeconds):h\\:mm\\:ss} total");
     }
 
     private void StopMusic_Click(object sender, RoutedEventArgs e) => StopMusic();

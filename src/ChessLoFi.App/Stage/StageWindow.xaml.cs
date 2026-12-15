@@ -1,7 +1,8 @@
-// The Stage window: plays one game at a time, drawn from the timeline every frame.
+// The Stage window: plays a session (one or more games back to back), drawn every frame.
 //
-// Each frame asks the GameTimeline "what is on screen at this moment?" and draws that, so
-// playback stays smooth at any speed, from 1 move every 30 seconds to 10 moves a second.
+// Each frame asks the session which game is on, then that game's GameTimeline "what is on
+// screen at this moment?", and draws that, so playback stays smooth at any speed, from 1 move
+// every 30 seconds to 10 moves a second, and games change exactly when the plan says.
 //
 // Size: the window is made exactly the output size in real screen pixels (3840×2160 by default,
 // 1920×1080 as the fallback), even on a smaller monitor or with Windows display scaling, so OBS
@@ -21,6 +22,7 @@ using ChessLoFi.Core.Audio;
 using ChessLoFi.Core.Chess;
 using ChessLoFi.Core.Logging;
 using ChessLoFi.Core.Playback;
+using ChessLoFi.Core.Sessions;
 using ChessLoFi.Core.Settings;
 
 namespace ChessLoFi.App.Stage;
@@ -35,7 +37,16 @@ public partial class StageWindow : Window
     private readonly MoveListView moveList = new();
     private readonly Stopwatch clock = new();
 
+    private SessionPlan? plan;
+    private IReadOnlyList<StageGame> games = [];
+    private int current = -1;
+    private PlaybackSettings basis = new();
+    private Notation notation;
+    private bool moveClick;
+    private double clickVolume;
+
     private StageGame? game;
+    private SessionGame? planned;
     private GameTimeline? timeline;
     private PlaybackState lastState;
     private bool needsRedraw;
@@ -74,42 +85,84 @@ public partial class StageWindow : Window
         };
     }
 
-    /// <summary>Raised when the current game has finished, including the pause after it.</summary>
-    public event EventHandler? GameFinished;
+    /// <summary>Raised when the last game has finished, including the pause after it.</summary>
+    public event EventHandler? SessionFinished;
 
     public bool IsPlaying => clock.IsRunning;
 
+    /// <summary>Seconds since the session started.</summary>
+    public double SessionSeconds => clock.Elapsed.TotalSeconds;
+
+    /// <summary>Plays one game on its own (the Library tab's Play button).</summary>
     public void Play(StageGame newGame, double secondsPerMove, PlaybackSettings playback, Notation notation,
                      StageLook look, bool moveClick, double clickVolume)
     {
-        game = newGame;
-        timeline = new GameTimeline(game.PlyCount, secondsPerMove, playback);
+        var single = new SessionPlan();
+        single.Games.Add(new SessionGame
+        {
+            Label = newGame.Card.White + " vs " + newGame.Card.Black,
+            Plies = newGame.PlyCount,
+            SecondsPerMove = secondsPerMove,
+            TitleCardSeconds = playback.TitleCardSeconds,
+            FinalHoldSeconds = playback.FinalPositionHoldSeconds,
+            DelaySeconds = playback.DelayBetweenGamesSeconds,
+        });
+        PlaySession(single, [newGame], playback, notation, look, moveClick, clickVolume);
+    }
+
+    /// <summary>Plays a whole session; games[i] is the library game for plan.Games[i].</summary>
+    public void PlaySession(SessionPlan sessionPlan, IReadOnlyList<StageGame> sessionGames, PlaybackSettings playback,
+                            Notation notation, StageLook look, bool moveClick, double clickVolume)
+    {
+        if (sessionGames.Count != sessionPlan.Games.Count)
+            throw new ArgumentException("One Stage game is needed for every game in the plan");
+
+        plan = sessionPlan;
+        games = sessionGames;
+        basis = playback;
+        this.notation = notation;
+        this.moveClick = moveClick;
+        this.clickVolume = clickVolume;
+        current = -1;
 
         ApplyLook(look);
+        Log.Info($"Stage: playing a session of {plan.Games.Count} game(s), {plan.GamesSeconds:0.#} s");
+
+        clock.Restart();
+        CompositionTarget.Rendering -= OnFrame;
+        CompositionTarget.Rendering += OnFrame;
+    }
+
+    private void LoadGame(int index)
+    {
+        current = index;
+        game = games[index];
+        planned = plan!.Games[index];
+        timeline = new GameTimeline(planned.Plies, planned.SecondsPerMove, planned.Playback(basis));
+
         moveList.Load(MoveListRows.Build(game.Replay.StartPosition, game.Replay.SanMoves, notation));
 
+        // Finale mode starts partway through; say so, as the design doc asks.
+        string from = planned.FirstPly > 0 ? $"  ·  from move {planned.FirstPly / 2 + 1}" : "";
         WhiteName.Text = game.Card.White;
         BlackName.Text = game.Card.Black;
-        EventLine.Text = game.Card.EventLine;
+        EventLine.Text = game.Card.EventLine + from;
         ResultLine.Text = game.Card.ResultLine;
         TitleWhite.Text = game.Card.White;
         TitleBlack.Text = game.Card.Black;
-        TitleEvent.Text = game.Card.EventLine;
+        TitleEvent.Text = game.Card.EventLine + from;
         TitleDescription.Text = game.Card.Description ?? "";
 
-        click = moveClick && GameTimeline.ClickAllowed(secondsPerMove, playback)
+        click = moveClick && GameTimeline.ClickAllowed(planned.SecondsPerMove, basis)
             ? new SoundPlayer(new MemoryStream(MoveClick.CreateWav(clickVolume)))
             : null;
         click?.Load();
 
-        Log.Info($"Stage: playing {game.Card.White} - {game.Card.Black}, {game.PlyCount} plies, " +
-                 $"{secondsPerMove:0.###} s per move, {timeline.TotalSeconds:0.#} s total");
+        Log.Info($"Stage: game {index + 1} of {plan.Games.Count}: {game.Card.White} - {game.Card.Black}, " +
+                 $"{planned.Plies} plies from ply {planned.FirstPly}, {planned.SecondsPerMove:0.###} s per move");
 
         lastState = new PlaybackState(PlaybackPhase.TitleCard, -1, 1);
         needsRedraw = true;
-        clock.Restart();
-        CompositionTarget.Rendering -= OnFrame;
-        CompositionTarget.Rendering += OnFrame;
     }
 
     public void Stop()
@@ -198,39 +251,44 @@ public partial class StageWindow : Window
 
     private void OnFrame(object? sender, EventArgs e)
     {
-        if (game == null || timeline == null)
+        if (plan == null)
             return;
 
         double now = clock.Elapsed.TotalSeconds;
-        PlaybackState state = timeline.StateAt(now);
+        int index = plan.GameAt(now);
+        if (index < 0)
+        {
+            Stop();
+            SessionFinished?.Invoke(this, EventArgs.Empty);
+            return;
+        }
+        if (index != current)
+            LoadGame(index);
+
+        double local = now - planned!.StartSeconds;
+        PlaybackState state = timeline!.StateAt(local);
 
         if (state != lastState || needsRedraw)
         {
             if (state.PliesPlayed > lastState.PliesPlayed && lastState.PliesPlayed >= 0)
                 click?.Play();
-            Draw(state, now);
+            Draw(state, local);
             lastState = state;
             needsRedraw = false;
         }
         else if (state.Phase == PlaybackPhase.TitleCard)
         {
-            Draw(state, now); // keep the fade moving
-        }
-
-        if (state.Phase == PlaybackPhase.Finished)
-        {
-            Stop();
-            GameFinished?.Invoke(this, EventArgs.Empty);
+            Draw(state, local); // keep the fade moving
         }
     }
 
     private void Draw(PlaybackState state, double now)
     {
         ReplayResult replay = game!.Replay;
-        int ply = state.PliesPlayed;
+        int ply = planned!.FirstPly + state.PliesPlayed; // finale mode starts later in the game
         Board after = replay.Positions[ply];
-        Board before = ply > 0 ? replay.Positions[ply - 1] : after;
-        Move? lastMove = ply > 0 ? replay.Moves[ply - 1] : null;
+        Board before = state.PliesPlayed > 0 ? replay.Positions[ply - 1] : after;
+        Move? lastMove = state.PliesPlayed > 0 ? replay.Moves[ply - 1] : null;
 
         board.Show(before, after, lastMove, state.AnimationProgress);
         moveList.ShowUpTo(ply);
