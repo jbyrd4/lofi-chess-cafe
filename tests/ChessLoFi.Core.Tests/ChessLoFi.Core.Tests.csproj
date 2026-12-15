@@ -18,6 +18,8 @@
 
   <ItemGroup>
     <None Include="..\..\samples\starter-games.pgn" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\ChessLoFi.App\Assets\Pieces\*\*.png;..\..\src\ChessLoFi.App\Assets\Pieces\*\license.json"
+          LinkBase="Pieces" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

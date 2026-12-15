@@ -20,6 +20,8 @@
     <!-- Channel branding (logo, watermark, cards), copied from the project's branding files. -->
     <Resource Include="Branding\*.png" />
     <None Include="Branding\*.svg" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Built-in piece sets (images, license.json, license text). -->
+    <None Include="Assets\Pieces\**\*.png;Assets\Pieces\**\*.json;Assets\Pieces\**\LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <!-- The 50-game starter pack, imported into an empty library on first run. -->
     <None Include="..\..\samples\starter-games.pgn" Link="Samples\starter-games.pgn" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

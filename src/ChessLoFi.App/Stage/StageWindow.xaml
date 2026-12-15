@@ -1,0 +1,69 @@
+<Window x:Class="ChessLoFi.App.Stage.StageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lofi Chess Café Stage"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="True"
+        WindowStartupLocation="Manual" Left="0" Top="0"
+        Background="Black" Cursor="None"
+        UseLayoutRounding="True">
+    <!--
+        The Stage: the only window OBS captures. Everything is laid out on a 1920×1080 design
+        canvas and scaled up by the Viewbox, so the same layout is pixel-exact at 1080p and
+        sharp at 4K (text and shapes are vectors; piece images are 512 px).
+        Press Esc to close it.
+    -->
+    <Viewbox Stretch="Uniform">
+        <Canvas x:Name="StageCanvas" Width="1920" Height="1080" ClipToBounds="True">
+            <Canvas.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1A1828" Offset="0" />
+                    <GradientStop Color="#24223A" Offset="0.55" />
+                    <GradientStop Color="#3A2A6E" Offset="1" />
+                </LinearGradientBrush>
+            </Canvas.Background>
+
+            <!-- Board (left-center), added in code -->
+            <ContentControl x:Name="BoardHost" Canvas.Left="110" Canvas.Top="70" />
+
+
+            <!-- Game card (top right) -->
+            <Border Canvas.Left="1120" Canvas.Top="70" Width="700" Height="230"
+                    Background="#CC24223A" CornerRadius="22" Padding="34,26">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Ellipse Width="22" Height="22" Fill="#F4F1EA" Stroke="#8B5CF6" StrokeThickness="2" Margin="0,0,16,0" />
+                        <TextBlock x:Name="WhiteName" FontSize="34" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis" MaxWidth="590" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <Ellipse Width="22" Height="22" Fill="#15131F" Stroke="#8B5CF6" StrokeThickness="2" Margin="0,0,16,0" />
+                        <TextBlock x:Name="BlackName" FontSize="34" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis" MaxWidth="590" />
+                    </StackPanel>
+                    <TextBlock x:Name="EventLine" FontSize="24" Foreground="#B8B4D0" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="ResultLine" FontSize="30" FontWeight="SemiBold" Foreground="#FFC56B" Margin="0,10,0,0" Visibility="Hidden" />
+                </StackPanel>
+            </Border>
+
+            <!-- Move list (right column) -->
+            <Border Canvas.Left="1120" Canvas.Top="330" Width="700" Height="680"
+                    Background="#9924223A" CornerRadius="22" Padding="20,22">
+                <ContentControl x:Name="MoveListHost" />
+            </Border>
+
+            <!-- Title card, shown for a few seconds at the start of each game -->
+            <Grid x:Name="TitleCard" Width="1920" Height="1080" Background="#D91A1828" Visibility="Collapsed">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1500">
+                    <TextBlock x:Name="TitleWhite" FontSize="64" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock Text="vs" FontSize="34" Foreground="#FF5FA2" HorizontalAlignment="Center" Margin="0,8" />
+                    <TextBlock x:Name="TitleBlack" FontSize="64" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock x:Name="TitleEvent" FontSize="32" Foreground="#B8B4D0" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,30,0,0" TextWrapping="Wrap" />
+                    <TextBlock x:Name="TitleDescription" FontSize="30" FontStyle="Italic" Foreground="#FFC56B" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,24,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Shown whenever a placeholder asset is on screen (No-AI promise: placeholders can't be published) -->
+            <Border x:Name="PlaceholderTag" Canvas.Left="24" Canvas.Top="20" Background="#E6FF3B3B" CornerRadius="6" Padding="12,4" Visibility="Collapsed">
+                <TextBlock Text="PLACEHOLDER" FontSize="20" FontWeight="Bold" Foreground="White" />
+            </Border>
+        </Canvas>
+    </Viewbox>
+</Window>

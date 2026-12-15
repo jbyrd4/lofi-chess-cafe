@@ -33,8 +33,40 @@
                         <Button DockPanel.Dock="Right" Content="Import PGN…" Margin="0" Click="ImportPgn_Click" />
                         <TextBlock x:Name="GameCountText" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
                     </DockPanel>
-                    <DataGrid x:Name="GamesGrid" AutoGenerateColumns="False" IsReadOnly="True"
-                              HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+
+                    <!-- Play panel: test a game on the Stage -->
+                    <Border DockPanel.Dock="Bottom" Background="{StaticResource SurfaceBrush}" CornerRadius="6" Padding="12" Margin="0,8,0,0">
+                        <WrapPanel>
+                            <WrapPanel.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="Margin" Value="0,0,6,0" />
+                                </Style>
+                                <Style TargetType="ComboBox">
+                                    <Setter Property="Margin" Value="0,4,16,4" />
+                                    <Setter Property="MinWidth" Value="120" />
+                                </Style>
+                            </WrapPanel.Resources>
+                            <TextBlock Text="Speed" />
+                            <ComboBox x:Name="SpeedBox" MinWidth="190" />
+                            <TextBlock Text="Stage size" />
+                            <ComboBox x:Name="StageSizeBox" SelectionChanged="StageSize_Changed" />
+                            <TextBlock Text="Pieces" />
+                            <ComboBox x:Name="PieceSetBox" SelectionChanged="Look_Changed" />
+                            <TextBlock Text="Board" />
+                            <ComboBox x:Name="BoardBox" SelectionChanged="Look_Changed" />
+                            <TextBlock Text="Notation" />
+                            <ComboBox x:Name="NotationBox" SelectionChanged="Look_Changed" />
+                            <CheckBox x:Name="CoordinatesBox" Content="Coordinates" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="0,0,16,0" Click="Look_Changed" />
+                            <CheckBox x:Name="ClickBox" Content="Move click" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="0,0,16,0" Click="Look_Changed" />
+                            <Button x:Name="PlayButton" Content="Play selected game" Click="Play_Click" Margin="0,4,8,4" />
+                            <Button Content="Close Stage" Click="CloseStage_Click" Margin="0,4,0,4" />
+                        </WrapPanel>
+                    </Border>
+
+                    <DataGrid x:Name="GamesGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" MouseDoubleClick="Play_Click">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="White" Binding="{Binding White}" Width="180" />
                             <DataGridTextColumn Header="Black" Binding="{Binding Black}" Width="180" />

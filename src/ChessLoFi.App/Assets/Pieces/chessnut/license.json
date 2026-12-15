@@ -1,0 +1,14 @@
+{
+  "source": "Chessnut piece set (also used on Lichess)",
+  "license": "Apache 2.0",
+  "licenseUrl": "https://github.com/LexLuengas/chessnut-pieces/blob/master/LICENSE.txt",
+  "author": "Alexis Luengas",
+  "sourceUrl": "https://github.com/LexLuengas/chessnut-pieces",
+  "attribution": "Pieces: Chessnut by Alexis Luengas (Apache 2.0)",
+  "requiresAttribution": false,
+  "aiStatus": "human",
+  "aiEvidence": "Hand-drawn vector set by a named designer, published on GitHub and adopted by Lichess years before 2022 (listed in lichess-org/lila COPYING.md).",
+  "proofFile": "LICENSE.txt",
+  "style": "crispHd",
+  "isPlaceholder": false
+}

@@ -143,6 +143,15 @@ public class LookSettings
 
     /// <summary>File name (without .json) of a layout in the Layouts folder.</summary>
     public string Layout { get; set; } = "classic-right";
+
+    /// <summary>Folder name of a piece set (built in, or in Media\Pieces).</summary>
+    public string PieceSet { get; set; } = "chessnut";
+
+    /// <summary>File name (without .json) of a board scheme in Media\Boards.</summary>
+    public string BoardTheme { get; set; } = "classic-green";
+
+    /// <summary>Show a-h and 1-8 around the board.</summary>
+    public bool ShowCoordinates { get; set; } = true;
 }
 
 public class RepeatSettings

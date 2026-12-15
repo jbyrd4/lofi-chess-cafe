@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using ChessLoFi.App.Control;
+using ChessLoFi.Core.Assets;
 using ChessLoFi.Core.Library;
 using ChessLoFi.Core.Logging;
 using ChessLoFi.Data;
@@ -66,7 +67,15 @@ public partial class App : Application
             return;
         }
 
-        var mainWindow = new MainWindow(library, db);
+        // Piece sets: the built-in ones next to the app, plus any the user added to Media\Pieces.
+        var (pieceSets, pieceProblems) = PieceSet.LoadAll(
+            Path.Combine(AppContext.BaseDirectory, "Assets", "Pieces"), library.Folder.PiecesFolder);
+        var (boardThemes, boardProblems) = BoardTheme.LoadAll(library.Folder.BoardsFolder);
+        foreach (string problem in pieceProblems.Concat(boardProblems))
+            Log.Warn(problem);
+        Log.Info($"{pieceSets.Count} piece sets, {boardThemes.Count} board schemes");
+
+        var mainWindow = new MainWindow(library, db, pieceSets, boardThemes);
         MainWindow = mainWindow;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         mainWindow.Show();
