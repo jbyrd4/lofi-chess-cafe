@@ -6,6 +6,8 @@ using System.Windows.Threading;
 using ChessLoFi.App.Control;
 using ChessLoFi.Core.Library;
 using ChessLoFi.Core.Logging;
+using ChessLoFi.Data;
+using ChessLoFi.Data.Import;
 
 namespace ChessLoFi.App;
 
@@ -48,10 +50,37 @@ public partial class App : Application
         foreach (string problem in library.Problems)
             MessageBox.Show(problem, "Lofi Chess Café", MessageBoxButton.OK, MessageBoxImage.Warning);
 
-        var mainWindow = new MainWindow(library);
+        LibraryDbContext db;
+        try
+        {
+            db = LibraryDbContext.Open(library.Folder.DatabaseFile);
+            Log.Info($"Database opened: {library.Folder.DatabaseFile}");
+            ImportStarterPackIfEmpty(db, library);
+        }
+        catch (Exception ex)
+        {
+            Log.Error("The library database could not be opened", ex);
+            MessageBox.Show($"The library database could not be opened:\n{library.Folder.DatabaseFile}\n\n{ex.Message}\n\nDetails are in the Logs folder.",
+                "Lofi Chess Café", MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown();
+            return;
+        }
+
+        var mainWindow = new MainWindow(library, db);
         MainWindow = mainWindow;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         mainWindow.Show();
+    }
+
+    private static void ImportStarterPackIfEmpty(LibraryDbContext db, OpenLibrary library)
+    {
+        string starterPack = Path.Combine(AppContext.BaseDirectory, "Samples", StarterPack.FileName);
+        ImportReport? report = StarterPack.ImportIfLibraryIsEmpty(db, starterPack);
+        if (report != null)
+        {
+            Log.Info($"Starter pack: {report.Summary}");
+            report.AppendToLog(library.Folder.LogsFolder, DateTime.Now);
+        }
     }
 
     protected override void OnExit(ExitEventArgs e)

@@ -28,7 +28,24 @@
         <!-- Empty sections, filled in by later phases -->
         <TabControl Margin="12" Background="{StaticResource BackgroundBrush}" BorderThickness="0">
             <TabItem Header="Library">
-                <TextBlock Margin="16" Foreground="{StaticResource MutedTextBrush}" Text="Games, music and images will appear here (phases 1, 3 and 5)." />
+                <DockPanel Margin="8">
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" Content="Import PGN…" Margin="0" Click="ImportPgn_Click" />
+                        <TextBlock x:Name="GameCountText" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+                    </DockPanel>
+                    <DataGrid x:Name="GamesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="White" Binding="{Binding White}" Width="180" />
+                            <DataGridTextColumn Header="Black" Binding="{Binding Black}" Width="180" />
+                            <DataGridTextColumn Header="Year" Binding="{Binding Year}" Width="60" />
+                            <DataGridTextColumn Header="Event" Binding="{Binding Event}" Width="150" />
+                            <DataGridTextColumn Header="Result" Binding="{Binding Result}" Width="65" />
+                            <DataGridTextColumn Header="Moves" Binding="{Binding Moves}" Width="60" />
+                            <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
             </TabItem>
             <TabItem Header="Session builder">
                 <TextBlock Margin="16" Foreground="{StaticResource MutedTextBrush}" Text="Length, speed and playlist choices will appear here (phase 4)." />
