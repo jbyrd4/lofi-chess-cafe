@@ -24,6 +24,7 @@ public class PgnImporter
     private readonly Dictionary<string, int> playerIds = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<(string Name, int? Year), int> eventIds = new();
     private readonly HashSet<string> keysInThisImport = new();
+    private readonly HashSet<string> movesInThisImport = new();
 
     public PgnImporter(LibraryDbContext db)
     {
@@ -67,7 +68,7 @@ public class PgnImporter
 
             GameInfo info = GameInfo.FromPgn(pgn);
             string key = DuplicateKey(info, replay.SanMoves);
-            if (!keysInThisImport.Add(key) || db.Games.Any(g => g.DuplicateKey == key))
+            if (IsDuplicate(key, info, replay.SanMoves))
             {
                 report.Duplicates++;
                 continue;
@@ -85,6 +86,22 @@ public class PgnImporter
 
         SaveAndRelease();
         return report;
+    }
+
+    // Two checks, because sources spell names differently ("Morphy, Paul" vs "Paul Morphy",
+    // "Duke Karl / Count Isouard" vs "Duke of Brunswick and Count Isouard"):
+    // 1. same players, year and opening moves (the design doc's duplicate key), or
+    // 2. the same year and exactly the same moves from start to finish, whatever the names.
+    private bool IsDuplicate(string key, GameInfo info, List<string> sanMoves)
+    {
+        string moves = string.Join(' ', sanMoves);
+        int? year = info.Date?.Year;
+        bool seenInThisFile = !keysInThisImport.Add(key) | !movesInThisImport.Add($"{year}|{moves}");
+        if (seenInThisFile)
+            return true;
+
+        return db.Games.Any(g => g.DuplicateKey == key)
+            || db.Games.Any(g => g.Year == year && g.PlyCount == sanMoves.Count && g.Moves == moves);
     }
 
     /// <summary>Players + year + first 40 plies, hashed. Spelling and case of names are ignored.</summary>
