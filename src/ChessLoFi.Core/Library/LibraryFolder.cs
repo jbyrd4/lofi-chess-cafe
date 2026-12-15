@@ -20,6 +20,8 @@ public class LibraryFolder
         Path.Combine("Inbox", "Images"),
         Path.Combine("Inbox", "Games"),
         "Media",
+        Path.Combine("Media", "Pieces"),
+        Path.Combine("Media", "Boards"),
         "Sessions",
         "Exports",
         "Logs",
@@ -42,6 +44,8 @@ public class LibraryFolder
     public string ImageInbox => Path.Combine(Root, "Inbox", "Images");
     public string GameInbox => Path.Combine(Root, "Inbox", "Games");
     public string MediaFolder => Path.Combine(Root, "Media");
+    public string PiecesFolder => Path.Combine(Root, "Media", "Pieces");
+    public string BoardsFolder => Path.Combine(Root, "Media", "Boards");
     public string SessionsFolder => Path.Combine(Root, "Sessions");
     public string ExportsFolder => Path.Combine(Root, "Exports");
     public string LogsFolder => Path.Combine(Root, "Logs");

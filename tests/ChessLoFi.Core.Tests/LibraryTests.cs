@@ -17,12 +17,14 @@ public class LibraryTests
         Log.Stop();
 
         foreach (string sub in new[] { "Layouts", "Themes", "Templates", "Inbox/Music", "Inbox/Images",
-                                       "Inbox/Games", "Media", "Sessions", "Exports", "Logs" })
+                                       "Inbox/Games", "Media", "Media/Pieces", "Media/Boards",
+                                       "Sessions", "Exports", "Logs" })
         {
             Assert.True(Directory.Exists(Path.Combine(root, sub)), $"missing {sub}");
         }
         Assert.True(File.Exists(Path.Combine(root, "settings.json")));
         Assert.True(File.Exists(Path.Combine(root, "branding.json")));
+        Assert.Equal(3, Directory.GetFiles(Path.Combine(root, "Media", "Boards"), "*.json").Length);
         Assert.Empty(library.Problems);
         Assert.Equal("Lofi Chess Café", library.Branding.ChannelName);
     }

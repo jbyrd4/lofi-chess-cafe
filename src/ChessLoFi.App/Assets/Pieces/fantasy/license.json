@@ -1,0 +1,14 @@
+{
+  "source": "Fantasy piece set from Chess Art (also used on Lichess)",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/maurimo/chess-art/blob/main/LICENSE",
+  "author": "Maurizio Monge",
+  "sourceUrl": "https://github.com/maurimo/chess-art",
+  "attribution": "Pieces: Fantasy by Maurizio Monge (MIT)",
+  "requiresAttribution": false,
+  "aiStatus": "human",
+  "aiEvidence": "Hand-made Inkscape vector set by a named designer, published on GitHub with a configurable editor and adopted by Lichess (listed in lichess-org/lila COPYING.md).",
+  "proofFile": "LICENSE.txt",
+  "style": "crispHd",
+  "isPlaceholder": false
+}

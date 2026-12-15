@@ -50,6 +50,9 @@ public class OpenLibrary
             problems.Add(branding.Problem);
         }
 
+        // Board color schemes live as editable JSON files; write the defaults on first run.
+        Assets.BoardTheme.EnsureDefaults(folder.BoardsFolder);
+
         Log.Info("Settings and branding loaded");
         return new OpenLibrary(folder, settings.Settings, branding.Settings, problems);
     }
