@@ -112,6 +112,8 @@
                             <TextBlock Text="Tracks" />
                             <TextBox x:Name="TrackCountBox" Width="50" Text="10" VerticalContentAlignment="Center" Margin="0,4,16,4" />
                             <Button Content="Play tracks" Click="PlayMusic_Click" Margin="0,4,8,4" />
+                            <Button Content="Skip to next transition" Click="SkipTransition_Click" Margin="0,4,8,4"
+                                    ToolTip="Jump to 8 seconds before the next crossfade or gap, to check transitions and volume quickly" />
                             <Button Content="Stop music" Click="StopMusic_Click" Margin="0,4,16,4" />
                             <TextBlock x:Name="NowPlayingText" Foreground="{StaticResource TextBrush}" />
                         </WrapPanel>

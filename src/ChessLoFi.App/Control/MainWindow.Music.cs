@@ -151,6 +151,13 @@ public partial class MainWindow
 
     private void StopMusic_Click(object sender, RoutedEventArgs e) => StopMusic();
 
+    // For testing: hear the end of one track, the transition and the start of the next.
+    private void SkipTransition_Click(object sender, RoutedEventArgs e)
+    {
+        if (!player.SkipToNextTransition())
+            NowPlayingText.Text = player.Timeline == null ? "Nothing is playing" : "This is the last track";
+    }
+
     private void StopMusic()
     {
         musicClock.Stop();

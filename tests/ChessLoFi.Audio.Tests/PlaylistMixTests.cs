@@ -109,4 +109,22 @@ public class PlaylistMixTests
         Assert.Equal(1, failures);
         Assert.Equal(4, mix.Length / 2.0 / 48000, 2);
     }
+
+    [Fact]
+    public void Seek_jumps_into_the_middle_of_a_track()
+    {
+        // Track a is quiet, track b loud; jumping to 3 s must land in b at the right level.
+        using var temp = new TempFolder();
+        string a = WriteTone(temp, "a.wav", 2, 0.05, 440, 48000, 2);
+        string b = WriteTone(temp, "b.wav", 4, 0.5, 440, 48000, 2);
+        var timeline = new MusicTimeline([2, 4], TrackTransition.Gap, 0, 0);
+        using var provider = new PlaylistSampleProvider([new PlayerTrack(a, 0), new PlayerTrack(b, 0)], timeline);
+
+        provider.Read(new float[4096]); // start playing track a
+        provider.SeekTo(3);
+        float[] rest = Render(provider);
+
+        Assert.Equal(3, rest.Length / 2.0 / 48000, 2); // 3 s left of 6
+        Assert.True(rest.Take(48000).Max(Math.Abs) > 0.45f);
+    }
 }

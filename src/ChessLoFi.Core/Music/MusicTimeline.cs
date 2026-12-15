@@ -59,6 +59,19 @@ public class MusicTimeline
         return null;
     }
 
+    /// <summary>
+    /// When the track playing at a moment starts handing over to the next one: the start of the
+    /// crossfade, or the end of the track before a gap. Null on the last track.
+    /// Used by "Skip to next transition" so transitions can be checked without waiting.
+    /// </summary>
+    public double? NextTransition(double seconds)
+    {
+        int? current = NowPlaying(seconds);
+        if (current is not int track || track >= durations.Length - 1)
+            return null;
+        return Math.Min(EndOf(track), StartOf(track + 1));
+    }
+
     /// <summary>Volume multiplier (0 to 1) for one track at a moment; 0 when it isn't playing.</summary>
     public double VolumeAt(int track, double seconds)
     {

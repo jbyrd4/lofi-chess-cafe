@@ -25,6 +25,7 @@ public sealed class PlaylistSampleProvider : ISampleProvider, IDisposable
     private readonly HashSet<int> finished = new();
     private float[] scratch = new float[SampleRate * Channels];
     private long framesPlayed;
+    private double seekRequest = double.NaN; // set from the UI thread, applied by Read
 
     public PlaylistSampleProvider(IReadOnlyList<PlayerTrack> tracks, MusicTimeline timeline)
     {
@@ -42,8 +43,12 @@ public sealed class PlaylistSampleProvider : ISampleProvider, IDisposable
     /// <summary>Tracks that couldn't be opened (deleted or unreadable). They play as silence.</summary>
     public event Action<int, Exception>? TrackFailed;
 
+    /// <summary>Jumps to a moment in the playlist. Safe to call while playing.</summary>
+    public void SeekTo(double seconds) => Interlocked.Exchange(ref seekRequest, seconds);
+
     public int Read(Span<float> buffer)
     {
+        ApplySeek();
         long firstFrame = framesPlayed;
         long totalFrames = (long)Math.Round(timeline.TotalSeconds * SampleRate);
         int frames = (int)Math.Min(buffer.Length / Channels, totalFrames - firstFrame);
@@ -63,7 +68,7 @@ public sealed class PlaylistSampleProvider : ISampleProvider, IDisposable
                 continue;
             }
 
-            ISampleProvider? source = Open(track);
+            ISampleProvider? source = Open(track, firstFrame);
             if (source == null)
                 continue;
 
@@ -95,7 +100,22 @@ public sealed class PlaylistSampleProvider : ISampleProvider, IDisposable
         return frames * Channels;
     }
 
-    private ISampleProvider? Open(int track)
+    // Runs on the audio thread, so a seek never happens in the middle of mixing a buffer.
+    private void ApplySeek()
+    {
+        double seconds = Interlocked.Exchange(ref seekRequest, double.NaN);
+        if (double.IsNaN(seconds))
+            return;
+
+        foreach (var entry in open.Values)
+            entry.File.Dispose();
+        open.Clear();
+        finished.Clear(); // tracks reopen at the right place when they are next needed
+        long frame = (long)Math.Round(Math.Clamp(seconds, 0, timeline.TotalSeconds) * SampleRate);
+        Interlocked.Exchange(ref framesPlayed, frame);
+    }
+
+    private ISampleProvider? Open(int track, long firstFrame)
     {
         if (open.TryGetValue(track, out var existing))
             return existing.Output;
@@ -103,6 +123,12 @@ public sealed class PlaylistSampleProvider : ISampleProvider, IDisposable
         try
         {
             var file = new AudioFileReader(tracks[track].FilePath);
+
+            // After a seek, start partway into the file instead of at its beginning.
+            double into = (firstFrame - Math.Round(timeline.StartOf(track) * SampleRate)) / SampleRate;
+            if (into > 0)
+                file.CurrentTime = TimeSpan.FromSeconds(into);
+
             ISampleProvider output = file;
             if (output.WaveFormat.Channels == 1)
                 output = new MonoToStereoSampleProvider(output);

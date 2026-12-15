@@ -114,6 +114,18 @@ public class MusicTimelineTests
     }
 
     [Fact]
+    public void Next_transition_is_the_crossfade_start_or_the_track_end()
+    {
+        var crossfade = new MusicTimeline([100, 100, 100], TrackTransition.Crossfade, 4, 0);
+        Assert.Equal(96, crossfade.NextTransition(10));
+        Assert.Equal(192, crossfade.NextTransition(150));
+        Assert.Null(crossfade.NextTransition(250)); // last track
+
+        var gap = new MusicTimeline([100, 100], TrackTransition.Gap, 0, 2);
+        Assert.Equal(100, gap.NextTransition(10));
+    }
+
+    [Fact]
     public void Crossfade_never_exceeds_half_a_short_track()
     {
         var timeline = new MusicTimeline([4, 100], TrackTransition.Crossfade, 6, 0);

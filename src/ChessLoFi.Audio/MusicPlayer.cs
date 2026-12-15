@@ -44,6 +44,21 @@ public sealed class MusicPlayer : IDisposable
         output.Play();
     }
 
+    /// <summary>
+    /// Jumps to a few seconds before the next crossfade or gap, to check transitions and volume
+    /// matching quickly. Returns false on the last track.
+    /// </summary>
+    public bool SkipToNextTransition(double leadInSeconds = 8)
+    {
+        if (playlist == null || Timeline == null)
+            return false;
+        double? next = Timeline.NextTransition(PositionSeconds);
+        if (next == null)
+            return false;
+        playlist.SeekTo(Math.Max(PositionSeconds, next.Value - leadInSeconds));
+        return true;
+    }
+
     public void Stop()
     {
         output?.Stop();
