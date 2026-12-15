@@ -19,6 +19,8 @@ namespace ChessLoFi.App.Control;
 
 public partial class MainWindow : Window
 {
+    // Music playback and the Music tab are in MainWindow.Music.cs.
+
     private readonly OpenLibrary library;
     private readonly LibraryDbContext db;
     private readonly List<PieceSet> pieceSets;
@@ -38,6 +40,7 @@ public partial class MainWindow : Window
         LibraryPathText.Text = $"Library: {library.Folder.Root}";
         LoadChoices();
         LoadGames();
+        LoadMusic();
     }
 
     private AppSettings Settings => library.Settings;
@@ -124,6 +127,8 @@ public partial class MainWindow : Window
             stage = new StageWindow(width, height);
             stage.Closed += (_, _) => stage = null;
             stage.Show();
+            ApplyBackground();
+            ShowCurrentTrackOnStage(cardSeconds: 0);
             Activate(); // keep the control window in front; OBS captures the Stage even when it's behind
             Log.Info($"Stage opened at {width}×{height}");
         }
@@ -206,6 +211,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        StopMusic();
         stage?.Close();
         db.Dispose();
         base.OnClosed(e);

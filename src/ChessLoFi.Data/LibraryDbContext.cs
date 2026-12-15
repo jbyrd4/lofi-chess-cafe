@@ -26,6 +26,10 @@ public class LibraryDbContext : DbContext
     public DbSet<GamePlaylist> GamePlaylists => Set<GamePlaylist>();
     public DbSet<GamePlaylistItem> GamePlaylistItems => Set<GamePlaylistItem>();
     public DbSet<GameUsage> GameUsages => Set<GameUsage>();
+    public DbSet<Track> Tracks => Set<Track>();
+    public DbSet<MusicPlaylist> MusicPlaylists => Set<MusicPlaylist>();
+    public DbSet<MusicPlaylistItem> MusicPlaylistItems => Set<MusicPlaylistItem>();
+    public DbSet<ImageAsset> Images => Set<ImageAsset>();
 
     /// <summary>Opens (and creates or upgrades) the database file at the given path.</summary>
     public static LibraryDbContext Open(string databaseFile)
@@ -59,5 +63,10 @@ public class LibraryDbContext : DbContext
 
         model.Entity<GamePlaylistItem>().HasIndex(i => new { i.PlaylistId, i.Position });
         model.Entity<GameUsage>().HasIndex(u => new { u.GameId, u.PlayedAt });
+
+        model.Entity<Track>().HasIndex(t => t.FilePath).IsUnique();
+        model.Entity<Track>().HasIndex(t => t.Style);
+        model.Entity<MusicPlaylistItem>().HasIndex(i => new { i.PlaylistId, i.Position });
+        model.Entity<ImageAsset>().HasIndex(i => i.FilePath).IsUnique();
     }
 }

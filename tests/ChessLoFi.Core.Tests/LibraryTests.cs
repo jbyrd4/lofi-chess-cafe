@@ -17,7 +17,7 @@ public class LibraryTests
         Log.Stop();
 
         foreach (string sub in new[] { "Layouts", "Themes", "Templates", "Inbox/Music", "Inbox/Images",
-                                       "Inbox/Games", "Media", "Media/Pieces", "Media/Boards",
+                                       "Inbox/Games", "Media", "Media/Pieces", "Media/Boards", "Media/Music", "Media/Images",
                                        "Sessions", "Exports", "Logs" })
         {
             Assert.True(Directory.Exists(Path.Combine(root, sub)), $"missing {sub}");

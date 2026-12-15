@@ -35,6 +35,46 @@ LofiChessCafe\
 
 It also creates `library.db` (the game database) and loads the 50-game starter pack into it, so the Library tab has games from the first run. **Import PGN…** on the Library tab adds more games; anything rejected (illegal moves, cut-off games) is listed in `Logs\import-YYYY-MM-DD.log`.
 
+## Add music and background art
+
+The app never ships music. You add tracks yourself, each with a license record, so every video can
+credit them and nothing unlicensed gets in.
+
+1. In the library folder, make a folder per source under `Inbox\Music\`, for example
+   `Inbox\Music\Incompetech\`, and put the MP3 or WAV files in it.
+2. Add a `license.json` to that folder. It covers every file in it; a file called
+   `<track>.mp3.license.json` overrides it for one track. Example:
+
+   ```json
+   {
+     "source": "Incompetech",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "author": "Kevin MacLeod",
+     "sourceUrl": "https://incompetech.com",
+     "attribution": "\"{title}\" Kevin MacLeod (incompetech.com), Licensed under CC BY 4.0",
+     "requiresAttribution": true,
+     "aiStatus": "human",
+     "aiEvidence": "Composer's site; released before 2020",
+     "proofFile": "license-screenshot.png",
+     "style": "jazz"
+   }
+   ```
+
+   `{title}` is replaced with each track's title. `aiStatus` must be `human` for the track to be
+   publishable; `unknown` plays but blocks publishing, and `ai` is refused. NC and ND Creative
+   Commons licenses are refused too. Set `isPlaceholder: true` for test files.
+3. On the **Music** tab, press **Import from Inbox**. Each file is checked, measured for loudness
+   and moved to `Media\Music\<source>\`. A file without a license record stays in the Inbox and
+   the report says why.
+4. Background images work the same way under `Inbox\Images\<source>\`, and then appear in the
+   **Background** list on the Play panel. Their credit shows in the Stage's bottom-left corner.
+
+On the Music tab, pick tracks (or leave none selected to shuffle a style), choose **Crossfade**
+or **Gap** and its seconds, and press **Play tracks**. Tracks are leveled to the loudness in
+`settings.json` (`audio.loudnessTargetLufs`, -14 by default). The Stage shows a now-playing card
+when each track starts, then keeps a one-line credit at the bottom right.
+
 ## Play a game on the Stage
 
 On the Library tab, pick a game, then choose a speed, Stage size, piece set, board, notation and
@@ -52,6 +92,8 @@ while a game plays; notation and the click apply from the next game.
    **Capture Method** to **Windows 10 (1903 and up)**. This method captures the whole Stage even
    when it is behind other windows or larger than the screen.
 3. Untick **Capture Cursor** (the Stage hides the mouse anyway).
+4. For sound, add an **Application Audio Capture** source and pick `LofiChessCafe.exe`, so only the
+   app's music and clicks are recorded, not other sounds on the PC.
 
 Only the Stage is captured, never the control window.
 
@@ -65,6 +107,7 @@ Only the Stage is captured, never the control window.
 | The library folder | Delete `%LOCALAPPDATA%\LofiChessCafe\library-location.json`; the app asks again on next start |
 | Logs | `Logs\app-YYYY-MM-DD.log` and `Logs\import-YYYY-MM-DD.log` in the library folder |
 | Piece set, board colors, notation, coordinates, move click | The Play panel, or `look` and `audio` in `settings.json` |
+| Loudness target, crossfade or gap | The Music tab, or `audio` in `settings.json` |
 | Board colors themselves | `Media\Boards\<name>.json` in the library (add a file to add a scheme) |
 | Add a piece set | A folder in `Media\Pieces` with 12 PNGs and a `license.json` (see `src/ChessLoFi.App/Assets/Pieces/README.md`) |
 | Stage layout | `src/ChessLoFi.App/Stage/StageWindow.xaml` (1920×1080 design units, scaled up for 4K) |
@@ -80,11 +123,13 @@ If `settings.json` has a typo, the app keeps your file as `settings.broken-<time
 | `src/ChessLoFi.Core` | All logic, no UI and no database. Unit tested. See its README. |
 | `src/ChessLoFi.Data` | The SQLite library database (EF Core) and the PGN importer. See its README. |
 | `src/ChessLoFi.App` | The WPF app. Only displays things. See its README. |
+| `src/ChessLoFi.Audio` | Audio playback with NAudio (Windows): the playlist mixer and loudness analysis. See its README. |
 | `tests/ChessLoFi.Core.Tests` | xUnit tests for Core: perft, rules, SAN, PGN, settings. |
-| `tests/ChessLoFi.Data.Tests` | xUnit tests for the database and importer. |
+| `tests/ChessLoFi.Data.Tests` | xUnit tests for the database and importers. |
+| `tests/ChessLoFi.Audio.Tests` | xUnit tests for the playlist mix (even loudness, gaps, missing files). |
 | `samples/` | The starter pack of 50 famous games. |
 
-`ChessLoFi.Audio`, `ChessLoFi.Obs` and `ChessLoFi.Export` are added in the phases that need them (3, 7 and 8).
+`ChessLoFi.Obs` and `ChessLoFi.Export` are added in the phases that need them (7 and 8).
 
 ## Rules this project follows
 

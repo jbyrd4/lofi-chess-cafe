@@ -14,6 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ChessLoFi.Core\ChessLoFi.Core.csproj" />
     <ProjectReference Include="..\ChessLoFi.Data\ChessLoFi.Data.csproj" />
+    <ProjectReference Include="..\ChessLoFi.Audio\ChessLoFi.Audio.csproj" />
   </ItemGroup>
 
   <ItemGroup>

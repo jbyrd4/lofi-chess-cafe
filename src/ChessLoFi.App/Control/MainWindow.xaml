@@ -56,6 +56,8 @@
                             <ComboBox x:Name="PieceSetBox" SelectionChanged="Look_Changed" />
                             <TextBlock Text="Board" />
                             <ComboBox x:Name="BoardBox" SelectionChanged="Look_Changed" />
+                            <TextBlock Text="Background" />
+                            <ComboBox x:Name="BackgroundBox" MinWidth="170" SelectionChanged="Background_Changed" />
                             <TextBlock Text="Notation" />
                             <ComboBox x:Name="NotationBox" SelectionChanged="Look_Changed" />
                             <CheckBox x:Name="CoordinatesBox" Content="Coordinates" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="0,0,16,0" Click="Look_Changed" />
@@ -75,6 +77,60 @@
                             <DataGridTextColumn Header="Result" Binding="{Binding Result}" Width="65" />
                             <DataGridTextColumn Header="Moves" Binding="{Binding Moves}" Width="60" />
                             <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="Music">
+                <DockPanel Margin="8">
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" Content="Import from Inbox" Margin="0" Click="ImportInbox_Click"
+                                ToolTip="Imports music from Inbox\Music and images from Inbox\Images. Every file needs a license.json." />
+                        <TextBlock x:Name="TrackCountText" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+                    </DockPanel>
+
+                    <!-- Music test panel: play tracks back to back with the chosen transition -->
+                    <Border DockPanel.Dock="Bottom" Background="{StaticResource SurfaceBrush}" CornerRadius="6" Padding="12" Margin="0,8,0,0">
+                        <WrapPanel>
+                            <WrapPanel.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="Margin" Value="0,0,6,0" />
+                                </Style>
+                                <Style TargetType="ComboBox">
+                                    <Setter Property="Margin" Value="0,4,16,4" />
+                                    <Setter Property="MinWidth" Value="120" />
+                                </Style>
+                            </WrapPanel.Resources>
+                            <TextBlock Text="Style" />
+                            <ComboBox x:Name="StyleBox" />
+                            <TextBlock Text="Transition" />
+                            <ComboBox x:Name="TransitionBox" />
+                            <TextBlock Text="Seconds" />
+                            <TextBox x:Name="TransitionSecondsBox" Width="50" VerticalContentAlignment="Center" Margin="0,4,16,4" />
+                            <TextBlock Text="Tracks" />
+                            <TextBox x:Name="TrackCountBox" Width="50" Text="10" VerticalContentAlignment="Center" Margin="0,4,16,4" />
+                            <Button Content="Play tracks" Click="PlayMusic_Click" Margin="0,4,8,4" />
+                            <Button Content="Skip to next transition" Click="SkipTransition_Click" Margin="0,4,8,4"
+                                    ToolTip="Jump to 8 seconds before the next crossfade or gap, to check transitions and volume quickly" />
+                            <Button Content="Stop music" Click="StopMusic_Click" Margin="0,4,16,4" />
+                            <TextBlock x:Name="NowPlayingText" Foreground="{StaticResource TextBrush}" />
+                        </WrapPanel>
+                    </Border>
+
+                    <DataGrid x:Name="TracksGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="200" />
+                            <DataGridTextColumn Header="Artist" Binding="{Binding Artist}" Width="150" />
+                            <DataGridTextColumn Header="Style" Binding="{Binding Style}" Width="90" />
+                            <DataGridTextColumn Header="Length" Binding="{Binding Length}" Width="60" />
+                            <DataGridTextColumn Header="LUFS" Binding="{Binding Loudness}" Width="55" />
+                            <DataGridTextColumn Header="License" Binding="{Binding License}" Width="110" />
+                            <DataGridTextColumn Header="Made by" Binding="{Binding AiStatus}" Width="70" />
+                            <DataGridTextColumn Header="Content ID" Binding="{Binding ContentIdRisk}" Width="80" />
+                            <DataGridTextColumn Header="Credit" Binding="{Binding Credit}" Width="*" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
