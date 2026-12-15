@@ -22,6 +22,11 @@
                 </LinearGradientBrush>
             </Canvas.Background>
 
+            <!-- Background image (optional), with a soft dark wash so text stays readable -->
+            <Image x:Name="BackgroundImage" Width="1920" Height="1080" Stretch="UniformToFill" Visibility="Collapsed"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+            <Rectangle x:Name="BackgroundWash" Width="1920" Height="1080" Fill="#661A1828" Visibility="Collapsed" />
+
             <!-- Board (left-center), added in code -->
             <ContentControl x:Name="BoardHost" Canvas.Left="110" Canvas.Top="70" />
 
@@ -48,6 +53,22 @@
                     Background="#9924223A" CornerRadius="22" Padding="20,22">
                 <ContentControl x:Name="MoveListHost" />
             </Border>
+
+            <!-- Background art credit (bottom left, under the board) -->
+            <TextBlock x:Name="ArtCredit" Canvas.Left="116" Canvas.Top="1032" FontSize="20" Foreground="#CCF4F1EA" Visibility="Collapsed" />
+
+            <!-- Now playing: a lower third when a track starts, then a small line that stays -->
+            <Border x:Name="NowPlayingCard" Canvas.Left="1120" Canvas.Top="880" Width="700" Height="130"
+                    Background="#F224223A" BorderBrush="#FF5FA2" BorderThickness="0,0,0,4" CornerRadius="18" Padding="30,16"
+                    Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="NOW PLAYING" FontSize="18" FontWeight="Bold" Foreground="#FF5FA2" />
+                    <TextBlock x:Name="NowPlayingTitle" FontSize="32" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="NowPlayingLicense" FontSize="20" Foreground="#B8B4D0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+            <TextBlock x:Name="NowPlayingLine" Canvas.Left="1126" Canvas.Top="1032" Width="694" FontSize="20" Foreground="#CCF4F1EA"
+                       TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
 
             <!-- Title card, shown for a few seconds at the start of each game -->
             <Grid x:Name="TitleCard" Width="1920" Height="1080" Background="#D91A1828" Visibility="Collapsed">

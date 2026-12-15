@@ -15,6 +15,8 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using ChessLoFi.Core.Audio;
 using ChessLoFi.Core.Chess;
 using ChessLoFi.Core.Logging;
@@ -39,6 +41,14 @@ public partial class StageWindow : Window
     private bool needsRedraw;
     private SoundPlayer? click;
 
+    // What is on screen that might be a placeholder (No-AI promise: these show a tag).
+    private bool piecesArePlaceholder;
+    private bool musicIsPlaceholder;
+    private bool backgroundIsPlaceholder;
+
+    // The now-playing card shrinks to a single line after a few seconds.
+    private readonly DispatcherTimer nowPlayingTimer = new();
+
     public StageWindow(int pixelWidth, int pixelHeight)
     {
         InitializeComponent();
@@ -55,6 +65,13 @@ public partial class StageWindow : Window
         TextOptions.SetTextFormattingMode(this, TextFormattingMode.Ideal);
 
         KeyDown += (_, e) => { if (e.Key == Key.Escape) Close(); };
+
+        nowPlayingTimer.Tick += (_, _) =>
+        {
+            nowPlayingTimer.Stop();
+            NowPlayingCard.Visibility = Visibility.Collapsed;
+            NowPlayingLine.Visibility = Visibility.Visible;
+        };
     }
 
     /// <summary>Raised when the current game has finished, including the pause after it.</summary>
@@ -105,8 +122,78 @@ public partial class StageWindow : Window
     public void ApplyLook(StageLook look)
     {
         board.ApplyLook(look);
-        PlaceholderTag.Visibility = look.HasPlaceholder ? Visibility.Visible : Visibility.Collapsed;
+        piecesArePlaceholder = look.HasPlaceholder;
+        UpdatePlaceholderTag();
         needsRedraw = true;
+    }
+
+    /// <summary>Shows a background image with its credit, or the plain gradient when null.</summary>
+    public void SetBackground(string? imageFile, string? credit, bool isPlaceholder)
+    {
+        if (imageFile == null)
+        {
+            BackgroundImage.Source = null;
+            BackgroundImage.Visibility = Visibility.Collapsed;
+            BackgroundWash.Visibility = Visibility.Collapsed;
+            ArtCredit.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            var image = new BitmapImage();
+            image.BeginInit();
+            image.UriSource = new Uri(imageFile, UriKind.Absolute);
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.EndInit();
+            image.Freeze();
+            BackgroundImage.Source = image;
+            BackgroundImage.Visibility = Visibility.Visible;
+            BackgroundWash.Visibility = Visibility.Visible;
+            ArtCredit.Text = credit ?? "";
+            ArtCredit.Visibility = string.IsNullOrEmpty(credit) ? Visibility.Collapsed : Visibility.Visible;
+        }
+        backgroundIsPlaceholder = imageFile != null && isPlaceholder;
+        UpdatePlaceholderTag();
+    }
+
+    /// <summary>
+    /// A new track started: show the lower third for a few seconds, then keep a small credit
+    /// line on screen (viewers of a stream can join at any time). Null clears it.
+    /// </summary>
+    public void ShowNowPlaying(string? title, string? creditLine, string? license, double cardSeconds, bool isPlaceholder)
+    {
+        nowPlayingTimer.Stop();
+        musicIsPlaceholder = title != null && isPlaceholder;
+        UpdatePlaceholderTag();
+
+        if (title == null)
+        {
+            NowPlayingCard.Visibility = Visibility.Collapsed;
+            NowPlayingLine.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        NowPlayingTitle.Text = title;
+        NowPlayingLicense.Text = license ?? "";
+        NowPlayingLine.Text = creditLine ?? "";
+
+        if (cardSeconds > 0)
+        {
+            NowPlayingCard.Visibility = Visibility.Visible;
+            NowPlayingLine.Visibility = Visibility.Collapsed;
+            nowPlayingTimer.Interval = TimeSpan.FromSeconds(cardSeconds);
+            nowPlayingTimer.Start();
+        }
+        else
+        {
+            NowPlayingCard.Visibility = Visibility.Collapsed;
+            NowPlayingLine.Visibility = Visibility.Visible;
+        }
+    }
+
+    private void UpdatePlaceholderTag()
+    {
+        bool any = piecesArePlaceholder || musicIsPlaceholder || backgroundIsPlaceholder;
+        PlaceholderTag.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void OnFrame(object? sender, EventArgs e)
@@ -166,6 +253,7 @@ public partial class StageWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         Stop();
+        nowPlayingTimer.Stop();
         base.OnClosed(e);
     }
 
